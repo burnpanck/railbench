@@ -1,0 +1,973 @@
+{
+  "id": "tomix-finetrack-n",
+  "name": "Tomix Fine Track N",
+  "manufacturer": "Tomix",
+  "system": "Fine Track",
+  "scale": "N",
+  "gauge": 9,
+  "hasRoadbed": true,
+  "conductors": 2,
+  "entries": [
+    {
+      "id": "1802",
+      "name": "Gerades Gleis S280",
+      "nameEn": "Straight Track S280",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Standard-Gerade, Länge 280 mm (Grundmaß)",
+      "descriptionEn": "Standard straight, Length 280 mm (base module)",
+      "length": 280,
+      "gauge": 9
+    },
+    {
+      "id": "1801",
+      "name": "Gerades Gleis S140",
+      "nameEn": "Straight Track S140",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Halbes Standardgleis, Länge 140 mm",
+      "descriptionEn": "Half standard straight, Length 140 mm",
+      "length": 140,
+      "gauge": 9
+    },
+    {
+      "id": "1806",
+      "name": "Gerades Gleis S158.5",
+      "nameEn": "Straight Track S158.5",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Ausgleichsgerade S158.5, Länge 158,5 mm",
+      "descriptionEn": "Compensation straight S158.5, Length 158.5 mm",
+      "length": 158.5,
+      "gauge": 9
+    },
+    {
+      "id": "1805",
+      "name": "Gerades Gleis S99",
+      "nameEn": "Straight Track S99",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Ausgleichsgerade S99, Länge 99 mm (45°-Diagonalausgleich)",
+      "descriptionEn": "Compensation straight S99, Length 99 mm (45-deg diagonal compensation)",
+      "length": 99,
+      "gauge": 9
+    },
+    {
+      "id": "1803",
+      "name": "Gerades Gleis S72.5",
+      "nameEn": "Straight Track S72.5",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Ausgleichsgerade S72.5, Länge 72,5 mm (15°-Weichenausgleich)",
+      "descriptionEn": "Compensation straight S72.5, Length 72.5 mm (15-deg turnout compensation)",
+      "length": 72.5,
+      "gauge": 9
+    },
+    {
+      "id": "1804",
+      "name": "Gerades Gleis S70",
+      "nameEn": "Straight Track S70",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Viertel-Standardgleis S70, Länge 70 mm",
+      "descriptionEn": "Quarter standard straight S70, Length 70 mm",
+      "length": 70,
+      "gauge": 9
+    },
+    {
+      "id": "1525",
+      "name": "Vario-Gleis V70 (70–90 mm)",
+      "nameEn": "Variable Track V70 (70-90 mm)",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Ausziehbares Ausgleichsgleis V70, variabel 70 mm bis 90 mm",
+      "descriptionEn": "Extendable telescopic adjustment track V70, variable 70 mm to 90 mm",
+      "length": 70,
+      "gauge": 9
+    },
+    {
+      "id": "1529",
+      "name": "Übergangsgleis S35-J (35 mm)",
+      "nameEn": "Adapter Joint Track S35-J (35 mm)",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Kurzes Übergangs- und Ausgleichsgleis S35-J, Länge 35 mm",
+      "descriptionEn": "Short adapter and compensation track S35-J, Length 35 mm",
+      "length": 35,
+      "gauge": 9
+    },
+    {
+      "id": "1099-33",
+      "name": "Ausgleichsgleis S33 (Set 1099)",
+      "nameEn": "Fractional Straight S33 (Set 1099)",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Kurzes Ausgleichsgleis S33, Länge 33 mm (aus Set 1099)",
+      "descriptionEn": "Short compensation straight S33, Length 33 mm (from set 1099)",
+      "length": 33,
+      "gauge": 9
+    },
+    {
+      "id": "1099-18.5",
+      "name": "Ausgleichsgleis S18.5 (Set 1099)",
+      "nameEn": "Fractional Straight S18.5 (Set 1099)",
+      "kind": "straight",
+      "category": "Geraden",
+      "description": "Kurzes Ausgleichsgleis S18.5, Länge 18,5 mm (halber Gleisabstand, aus Set 1099)",
+      "descriptionEn": "Short compensation straight S18.5, Length 18.5 mm (half track spacing, from set 1099)",
+      "length": 18.5,
+      "gauge": 9
+    },
+    {
+      "id": "1111-30",
+      "name": "Super-Mini-Bogen C103-30° (Set 1111)",
+      "nameEn": "Super-Mini Curved Track C103-30° (Set 1111)",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Super-Mini-Rail Radius C103 = 103 mm, Bogen 30° (für kurze Fahrzeuge, aus Set 1111)",
+      "descriptionEn": "Super-Mini Rail radius C103 = 103 mm, Curve 30° (for short wheelbase stock, from set 1111)",
+      "radius": 103,
+      "angle": 30,
+      "gauge": 9
+    },
+    {
+      "id": "1111-60",
+      "name": "Super-Mini-Bogen C103-60° (Set 1111)",
+      "nameEn": "Super-Mini Curved Track C103-60° (Set 1111)",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Super-Mini-Rail Radius C103 = 103 mm, Bogen 60° (6 Stück = Vollkreis, aus Set 1111)",
+      "descriptionEn": "Super-Mini Rail radius C103 = 103 mm, Curve 60° (6 pieces = full circle, from set 1111)",
+      "radius": 103,
+      "angle": 60,
+      "gauge": 9
+    },
+    {
+      "id": "1112-30",
+      "name": "Mini-Bogen C140-30° (Set 1112)",
+      "nameEn": "Mini Curved Track C140-30° (Set 1112)",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Mini-Rail Radius C140 = 140 mm, Bogen 30° (Gegenbogen für Mini-Weiche N-PR/PL140-30, aus Set 1112)",
+      "descriptionEn": "Mini Rail radius C140 = 140 mm, Curve 30° (counter-curve for Mini turnout N-PR/PL140-30, from set 1112)",
+      "radius": 140,
+      "angle": 30,
+      "gauge": 9
+    },
+    {
+      "id": "1112-60",
+      "name": "Mini-Bogen C140-60° (Set 1112)",
+      "nameEn": "Mini Curved Track C140-60° (Set 1112)",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Mini-Rail Radius C140 = 140 mm, Bogen 60° (Parallelkreis 37 mm zu C103/C177, aus Set 1112)",
+      "descriptionEn": "Mini Rail radius C140 = 140 mm, Curve 60° (37 mm parallel to C103/C177, from set 1112)",
+      "radius": 140,
+      "angle": 60,
+      "gauge": 9
+    },
+    {
+      "id": "1113-30",
+      "name": "Mini-Bogen C177-30° (Set 1113)",
+      "nameEn": "Mini Curved Track C177-30° (Set 1113)",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Mini-Rail Radius C177 = 177 mm, Bogen 30° (Parallelkreis 37 mm außen zu C140, aus Set 1113)",
+      "descriptionEn": "Mini Rail radius C177 = 177 mm, Curve 30° (37 mm parallel outer curve to C140, from set 1113)",
+      "radius": 177,
+      "angle": 30,
+      "gauge": 9
+    },
+    {
+      "id": "1113-60",
+      "name": "Mini-Bogen C177-60° (Set 1113)",
+      "nameEn": "Mini Curved Track C177-60° (Set 1113)",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Mini-Rail Radius C177 = 177 mm, Bogen 60° (Parallelkreis 37 mm außen zu C140, aus Set 1113)",
+      "descriptionEn": "Mini Rail radius C177 = 177 mm, Curve 60° (37 mm parallel outer curve to C140, from set 1113)",
+      "radius": 177,
+      "angle": 60,
+      "gauge": 9
+    },
+    {
+      "id": "1863",
+      "name": "Gebogenes Gleis C243-15°",
+      "nameEn": "Curved Track C243-15°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Kompaktradius C243 = 243 mm, Bogen 15° (PC-Schwellen, 37 mm innen zu C280)",
+      "descriptionEn": "Compact radius C243 = 243 mm, Curve 15° (PC ties, 37 mm inside C280)",
+      "radius": 243,
+      "angle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1855",
+      "name": "Gebogenes Gleis C243-45°",
+      "nameEn": "Curved Track C243-45°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Kompaktradius C243 = 243 mm, Bogen 45° (37 mm innen zu C280)",
+      "descriptionEn": "Compact radius C243 = 243 mm, Curve 45° (37 mm inside C280)",
+      "radius": 243,
+      "angle": 45,
+      "gauge": 9
+    },
+    {
+      "id": "1854",
+      "name": "Gebogenes Gleis C280-15°",
+      "nameEn": "Curved Track C280-15°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Standardradius C280 = 280 mm, Bogen 15° (Gegenbogen für N-PY280-15 / N-PR/PL280-30)",
+      "descriptionEn": "Standard radius C280 = 280 mm, Curve 15° (counter-curve for N-PY280-15 / N-PR/PL280-30)",
+      "radius": 280,
+      "angle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1851",
+      "name": "Gebogenes Gleis C280-45°",
+      "nameEn": "Curved Track C280-45°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Standard-Innenkreis C280 = 280 mm, Bogen 45°",
+      "descriptionEn": "Standard inner curve C280 = 280 mm, Curve 45°",
+      "radius": 280,
+      "angle": 45,
+      "gauge": 9
+    },
+    {
+      "id": "1197",
+      "name": "Gebogenes Gleis C317-15°",
+      "nameEn": "Curved Track C317-15°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Standard-Außenkreis C317 = 317 mm, Bogen 15° (PC-Schwellen, 37 mm außen zu C280)",
+      "descriptionEn": "Standard outer curve C317 = 317 mm, Curve 15° (PC ties, 37 mm outside C280)",
+      "radius": 317,
+      "angle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1852",
+      "name": "Gebogenes Gleis C317-45°",
+      "nameEn": "Curved Track C317-45°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Standard-Außenkreis C317 = 317 mm, Bogen 45° (37 mm außen zu C280)",
+      "descriptionEn": "Standard outer curve C317 = 317 mm, Curve 45° (37 mm outside C280)",
+      "radius": 317,
+      "angle": 45,
+      "gauge": 9
+    },
+    {
+      "id": "1864",
+      "name": "Gebogenes Gleis C354-15°",
+      "nameEn": "Curved Track C354-15°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Radius C354 = 354 mm, Bogen 15° (PC-Schwellen, 37 mm außen zu C317)",
+      "descriptionEn": "Radius C354 = 354 mm, Curve 15° (PC ties, 37 mm outside C317)",
+      "radius": 354,
+      "angle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1856",
+      "name": "Gebogenes Gleis C354-45°",
+      "nameEn": "Curved Track C354-45°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Radius C354 = 354 mm, Bogen 45° (37 mm außen zu C317)",
+      "descriptionEn": "Radius C354 = 354 mm, Curve 45° (37 mm outside C317)",
+      "radius": 354,
+      "angle": 45,
+      "gauge": 9
+    },
+    {
+      "id": "1865",
+      "name": "Gebogenes Gleis C391-15°",
+      "nameEn": "Curved Track C391-15°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Großradius C391 = 391 mm, Bogen 15° (PC-Schwellen, 37 mm außen zu C354)",
+      "descriptionEn": "Wide radius C391 = 391 mm, Curve 15° (PC ties, 37 mm outside C354)",
+      "radius": 391,
+      "angle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1858",
+      "name": "Gebogenes Gleis C391-45°",
+      "nameEn": "Curved Track C391-45°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Großradius C391 = 391 mm, Bogen 45° (37 mm außen zu C354)",
+      "descriptionEn": "Wide radius C391 = 391 mm, Curve 45° (37 mm outside C354)",
+      "radius": 391,
+      "angle": 45,
+      "gauge": 9
+    },
+    {
+      "id": "1199",
+      "name": "Gebogenes Gleis C541-7.5°",
+      "nameEn": "Curved Track C541-7.5°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Schlanker Bogen C541 = 541 mm, Bogen 7,5° (PC-Schwellen)",
+      "descriptionEn": "Broad curve C541 = 541 mm, Curve 7.5° (PC ties)",
+      "radius": 541,
+      "angle": 7.5,
+      "gauge": 9
+    },
+    {
+      "id": "1853",
+      "name": "Gebogenes Gleis C541-15°",
+      "nameEn": "Curved Track C541-15°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Gegenbogen für Weiche N-PR/PL541-15, Radius C541 = 541 mm, Bogen 15°",
+      "descriptionEn": "Counter-curve for N-PR/PL541-15 turnout, Radius C541 = 541 mm, Curve 15°",
+      "radius": 541,
+      "angle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1870",
+      "name": "Gebogenes Gleis C605-10°",
+      "nameEn": "Curved Track C605-10°",
+      "kind": "curve",
+      "category": "Bögen",
+      "description": "Schnellfahr-Großradius C605 = 605 mm, Bogen 10°",
+      "descriptionEn": "Broad mainline radius C605 = 605 mm, Curve 10°",
+      "radius": 605,
+      "angle": 10,
+      "gauge": 9
+    },
+    {
+      "id": "1271",
+      "name": "Elektroweiche N-PR541-15 rechts (15°)",
+      "nameEn": "Electric Right Turnout N-PR541-15 (15°)",
+      "kind": "turnout-right",
+      "category": "Weichen",
+      "description": "Standardweiche rechts, Länge 140 mm, Abzweig R541 / 15° (37 mm Parallelabstand mit C541-15)",
+      "descriptionEn": "Standard right turnout, Length 140 mm, branch R541 / 15° (37 mm parallel spacing with C541-15)",
+      "length": 140,
+      "branchRadius": 541,
+      "branchAngle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1272",
+      "name": "Elektroweiche N-PL541-15 links (15°)",
+      "nameEn": "Electric Left Turnout N-PL541-15 (15°)",
+      "kind": "turnout-left",
+      "category": "Weichen",
+      "description": "Standardweiche links, Länge 140 mm, Abzweig R541 / 15° (37 mm Parallelabstand mit C541-15)",
+      "descriptionEn": "Standard left turnout, Length 140 mm, branch R541 / 15° (37 mm parallel spacing with C541-15)",
+      "length": 140,
+      "branchRadius": 541,
+      "branchAngle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1225",
+      "name": "Handweiche N-PR541-15-SY rechts (15°)",
+      "nameEn": "Manual Right Turnout N-PR541-15-SY (15°)",
+      "kind": "turnout-right",
+      "category": "Weichen",
+      "description": "Manuelle Standardweiche rechts (Kunststoffschwellen), Länge 140 mm, Abzweig R541 / 15°",
+      "descriptionEn": "Manual standard right turnout (synthetic ties), Length 140 mm, branch R541 / 15°",
+      "length": 140,
+      "branchRadius": 541,
+      "branchAngle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1226",
+      "name": "Handweiche N-PL541-15-SY links (15°)",
+      "nameEn": "Manual Left Turnout N-PL541-15-SY (15°)",
+      "kind": "turnout-left",
+      "category": "Weichen",
+      "description": "Manuelle Standardweiche links (Kunststoffschwellen), Länge 140 mm, Abzweig R541 / 15°",
+      "descriptionEn": "Manual standard left turnout (synthetic ties), Length 140 mm, branch R541 / 15°",
+      "length": 140,
+      "branchRadius": 541,
+      "branchAngle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1273",
+      "name": "Elektroweiche N-PR280-30 rechts (30°)",
+      "nameEn": "Electric Right Turnout N-PR280-30 (30°)",
+      "kind": "turnout-right",
+      "category": "Weichen",
+      "description": "Steile Weiche rechts, Länge 140 mm, Abzweig R280 / 30° (74 mm Parallelabstand mit 2x C280-15)",
+      "descriptionEn": "Compact right turnout, Length 140 mm, branch R280 / 30° (74 mm parallel spacing with 2x C280-15)",
+      "length": 140,
+      "branchRadius": 280,
+      "branchAngle": 30,
+      "gauge": 9
+    },
+    {
+      "id": "1274",
+      "name": "Elektroweiche N-PL280-30 links (30°)",
+      "nameEn": "Electric Left Turnout N-PL280-30 (30°)",
+      "kind": "turnout-left",
+      "category": "Weichen",
+      "description": "Steile Weiche links, Länge 140 mm, Abzweig R280 / 30° (74 mm Parallelabstand mit 2x C280-15)",
+      "descriptionEn": "Compact left turnout, Length 140 mm, branch R280 / 30° (74 mm parallel spacing with 2x C280-15)",
+      "length": 140,
+      "branchRadius": 280,
+      "branchAngle": 30,
+      "gauge": 9
+    },
+    {
+      "id": "1231",
+      "name": "Mini-Elektroweiche N-PR140-30 rechts (30°)",
+      "nameEn": "Mini Electric Right Turnout N-PR140-30 (30°)",
+      "kind": "turnout-right",
+      "category": "Weichen",
+      "description": "Mini-Rail Weiche rechts, Länge 70 mm, Abzweig R140 / 30° (37 mm Parallelabstand mit C140-30)",
+      "descriptionEn": "Mini Rail right turnout, Length 70 mm, branch R140 / 30° (37 mm parallel spacing with C140-30)",
+      "length": 70,
+      "branchRadius": 140,
+      "branchAngle": 30,
+      "gauge": 9
+    },
+    {
+      "id": "1232",
+      "name": "Mini-Elektroweiche N-PL140-30 links (30°)",
+      "nameEn": "Mini Electric Left Turnout N-PL140-30 (30°)",
+      "kind": "turnout-left",
+      "category": "Weichen",
+      "description": "Mini-Rail Weiche links, Länge 70 mm, Abzweig R140 / 30° (37 mm Parallelabstand mit C140-30)",
+      "descriptionEn": "Mini Rail left turnout, Length 70 mm, branch R140 / 30° (37 mm parallel spacing with C140-30)",
+      "length": 70,
+      "branchRadius": 140,
+      "branchAngle": 30,
+      "gauge": 9
+    },
+    {
+      "id": "1240",
+      "name": "Elektro-Y-Weiche N-PY280-15 (2x 15°)",
+      "nameEn": "Electric Wye Turnout N-PY280-15 (2x 15°)",
+      "kind": "turnout-left",
+      "category": "Weichen",
+      "description": "Symmetrische Y-Weiche, Abzweig links und rechts je R280 / 15° (Länge 72,5 mm, 37 mm Abstand mit 2x C280-15)",
+      "descriptionEn": "Symmetrical wye turnout, left and right branches each R280 / 15° (Length 72.5 mm, 37 mm spacing with 2x C280-15)",
+      "radius": 280,
+      "angle": 15,
+      "branchRadius": 280,
+      "branchAngle": 15,
+      "gauge": 9,
+      "localConnectors": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 180
+        },
+        {
+          "x": 72.47,
+          "y": -9.54,
+          "angle": 345
+        },
+        {
+          "x": 72.47,
+          "y": 9.54,
+          "angle": 15
+        }
+      ]
+    },
+    {
+      "id": "1261",
+      "name": "Elektro-Dreiwegweiche N-PRL541/280-15",
+      "nameEn": "Electric Three-Way Turnout N-PRL541/280-15",
+      "kind": "three-way",
+      "category": "Weichen",
+      "description": "Dreiwegweiche (rechts-links), Länge 140 mm, Abzweige je 15° (37 mm Parallelabstand mit C541-15)",
+      "descriptionEn": "Three-way turnout (right-first), Length 140 mm, left and right branches 15° each (37 mm spacing with C541-15)",
+      "length": 140,
+      "branchRadius": 541,
+      "branchAngle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1262",
+      "name": "Elektro-Dreiwegweiche N-PLR541/280-15",
+      "nameEn": "Electric Three-Way Turnout N-PLR541/280-15",
+      "kind": "three-way",
+      "category": "Weichen",
+      "description": "Dreiwegweiche (links-rechts), Länge 140 mm, Abzweige je 15° (37 mm Parallelabstand mit C541-15)",
+      "descriptionEn": "Three-way turnout (left-first), Length 140 mm, left and right branches 15° each (37 mm spacing with C541-15)",
+      "length": 140,
+      "branchRadius": 541,
+      "branchAngle": 15,
+      "gauge": 9
+    },
+    {
+      "id": "1278",
+      "name": "Elektro-Bogenweiche N-CPR317/280-45 rechts",
+      "nameEn": "Electric Curved Right Turnout N-CPR317/280-45",
+      "kind": "curved-turnout-right",
+      "category": "Weichen",
+      "description": "Bogenweiche rechts, Außenbogen C317 / 45°, Innenbogen C280 / 45° (37 mm Parallelkreis)",
+      "descriptionEn": "Curved right turnout, outer curve C317 / 45°, inner curve C280 / 45° (37 mm parallel spacing)",
+      "radius": 317,
+      "angle": 45,
+      "branchRadius": 280,
+      "branchAngle": 45,
+      "gauge": 9
+    },
+    {
+      "id": "1279",
+      "name": "Elektro-Bogenweiche N-CPL317/280-45 links",
+      "nameEn": "Electric Curved Left Turnout N-CPL317/280-45",
+      "kind": "curved-turnout-left",
+      "category": "Weichen",
+      "description": "Bogenweiche links, Außenbogen C317 / 45°, Innenbogen C280 / 45° (37 mm Parallelkreis)",
+      "descriptionEn": "Curved left turnout, outer curve C317 / 45°, inner curve C280 / 45° (37 mm parallel spacing)",
+      "radius": 317,
+      "angle": 45,
+      "branchRadius": 280,
+      "branchAngle": 45,
+      "gauge": 9
+    },
+    {
+      "id": "1245",
+      "name": "Doppelkreuzungsweiche N-PXR140-15 rechts",
+      "nameEn": "Electric Double Slip Switch N-PXR140-15 (Right)",
+      "kind": "double-slip",
+      "category": "Kreuzungen",
+      "description": "Elektrische Doppelkreuzungsweiche rechts (140 mm / 145 mm, 15°)",
+      "descriptionEn": "Electric right double slip switch (140 mm / 145 mm, 15°)",
+      "length": 140,
+      "angle": 15,
+      "branchRadius": 395,
+      "branchAngle": 15,
+      "gauge": 9,
+      "localConnectors": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 180
+        },
+        {
+          "x": 140,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "x": 0,
+          "y": -18.76,
+          "angle": 195
+        },
+        {
+          "x": 140,
+          "y": 18.76,
+          "angle": 15
+        }
+      ]
+    },
+    {
+      "id": "1246",
+      "name": "Doppelkreuzungsweiche N-PXL140-15 links",
+      "nameEn": "Electric Double Slip Switch N-PXL140-15 (Left)",
+      "kind": "double-slip",
+      "category": "Kreuzungen",
+      "description": "Elektrische Doppelkreuzungsweiche links (140 mm / 145 mm, 15°)",
+      "descriptionEn": "Electric left double slip switch (140 mm / 145 mm, 15°)",
+      "length": 140,
+      "angle": 15,
+      "branchRadius": 395,
+      "branchAngle": 15,
+      "gauge": 9,
+      "localConnectors": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 180
+        },
+        {
+          "x": 140,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "x": 0,
+          "y": 18.76,
+          "angle": 165
+        },
+        {
+          "x": 140,
+          "y": -18.76,
+          "angle": 345
+        }
+      ]
+    },
+    {
+      "id": "1247",
+      "name": "Hosenträger / Doppelgleisverbindung N-PX280",
+      "nameEn": "Electric Double Crossover N-PX280",
+      "kind": "double-slip",
+      "category": "Kreuzungen",
+      "description": "Elektrische Doppelkreuzungs-Gleisverbindung (Double Crossover), Länge 280 mm, Gleisabstand 37 mm",
+      "descriptionEn": "Electric double crossover track, Length 280 mm, parallel track spacing 37 mm",
+      "length": 280,
+      "angle": 15,
+      "branchRadius": 427,
+      "branchAngle": 15,
+      "gauge": 9,
+      "localConnectors": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 180
+        },
+        {
+          "x": 280,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "x": 0,
+          "y": 37,
+          "angle": 180
+        },
+        {
+          "x": 280,
+          "y": 37,
+          "angle": 0
+        }
+      ]
+    },
+    {
+      "id": "1321",
+      "name": "Kreuzung X72.5-30 (30°)",
+      "nameEn": "Crossing X72.5-30 (30°)",
+      "kind": "crossing",
+      "category": "Kreuzungen",
+      "description": "Kreuzung X72.5-30, Länge 72,5 mm, Kreuzungswinkel 30°",
+      "descriptionEn": "Crossing X72.5-30, Length 72.5 mm, crossing angle 30°",
+      "length": 72.5,
+      "angle": 30,
+      "gauge": 9
+    },
+    {
+      "id": "1322",
+      "name": "Kreuzung XR140-15 (15° rechts)",
+      "nameEn": "Crossing XR140-15 (15° Right)",
+      "kind": "crossing",
+      "category": "Kreuzungen",
+      "description": "Kreuzung 15° rechts, Länge 140 mm / 145 mm (passend zu N-PR/PL541-15)",
+      "descriptionEn": "Crossing 15° right, Length 140 mm / 145 mm (matches N-PR/PL541-15)",
+      "length": 140,
+      "angle": 15,
+      "gauge": 9,
+      "localConnectors": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 180
+        },
+        {
+          "x": 140,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "x": 0,
+          "y": -18.76,
+          "angle": 195
+        },
+        {
+          "x": 140,
+          "y": 18.76,
+          "angle": 15
+        }
+      ]
+    },
+    {
+      "id": "1323",
+      "name": "Kreuzung XL140-15 (15° links)",
+      "nameEn": "Crossing XL140-15 (15° Left)",
+      "kind": "crossing",
+      "category": "Kreuzungen",
+      "description": "Kreuzung 15° links, Länge 140 mm / 145 mm (passend zu N-PR/PL541-15)",
+      "descriptionEn": "Crossing 15° left, Length 140 mm / 145 mm (matches N-PR/PL541-15)",
+      "length": 140,
+      "angle": 15,
+      "gauge": 9,
+      "localConnectors": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 180
+        },
+        {
+          "x": 140,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "x": 0,
+          "y": 18.76,
+          "angle": 165
+        },
+        {
+          "x": 140,
+          "y": -18.76,
+          "angle": 345
+        }
+      ]
+    },
+    {
+      "id": "1324",
+      "name": "Kreuzung X37-90 (90°)",
+      "nameEn": "Crossing X37-90 (90°)",
+      "kind": "crossing",
+      "category": "Kreuzungen",
+      "description": "Rechtwinklige Kreuzung X37-90, Länge 37 mm, Kreuzungswinkel 90°",
+      "descriptionEn": "Right-angle crossing X37-90, Length 37 mm, crossing angle 90°",
+      "length": 37,
+      "angle": 90,
+      "gauge": 9
+    },
+    {
+      "id": "5534",
+      "name": "Anschlussgleis S70 (D.C. Feeder N)",
+      "nameEn": "Power Feeder Track S70 (D.C. Feeder N)",
+      "kind": "feeder",
+      "category": "Anschluss",
+      "description": "Gerade S70 (70 mm) mit eingesetztem D.C. Feeder N (5534) zur Stromeinspeisung",
+      "descriptionEn": "Straight S70 (70 mm) equipped with clip-in D.C. Feeder N (5534) for track power",
+      "length": 70,
+      "gauge": 9
+    },
+    {
+      "id": "1521",
+      "name": "Entkupplungsgleis M70 (70 mm)",
+      "nameEn": "Magnetic Uncoupler Track M70 (70 mm)",
+      "kind": "uncoupler",
+      "category": "Funktionsgleise",
+      "description": "Magnet-Entkupplungsgleis M70, Länge 70 mm",
+      "descriptionEn": "Magnetic uncoupler ramp track M70, Length 70 mm",
+      "length": 70,
+      "gauge": 9
+    },
+    {
+      "id": "1671",
+      "name": "Trenngleis G70-W (doppelseitig isoliert)",
+      "nameEn": "Double-Gap Isolating Track G70-W (70 mm)",
+      "kind": "isolating",
+      "category": "Funktionsgleise",
+      "description": "Beidseitig isoliertes Trenngleis G70-W, Länge 70 mm (für Blockabschnitte / Kehrschleifen)",
+      "descriptionEn": "Dual-rail isolating gap track G70-W, Length 70 mm (for isolated blocks / reverse loops)",
+      "length": 70,
+      "gauge": 9
+    },
+    {
+      "id": "5559",
+      "name": "TCS Sensorgleis S70 (70 mm)",
+      "nameEn": "TCS Sensor Track S70 (70 mm)",
+      "kind": "straight",
+      "category": "Funktionsgleise",
+      "description": "Gerade S70 (70 mm) mit integriertem TCS-Zugsensor",
+      "descriptionEn": "Straight S70 (70 mm) with integrated TCS train detector sensor",
+      "length": 70,
+      "gauge": 9
+    },
+    {
+      "id": "1523",
+      "name": "Aufgleis- und Bahnübergangsgleis S140-RE",
+      "nameEn": "Rerailer & Grade Crossing Track S140-RE",
+      "kind": "straight",
+      "category": "Zubehör",
+      "description": "Gerade 140 mm mit Aufgleishilfe und Bahnübergang",
+      "descriptionEn": "Straight 140 mm with rerailer section and grade crossing",
+      "length": 140,
+      "gauge": 9
+    },
+    {
+      "id": "6414",
+      "name": "Radreinigungsgleis S140 (140 mm)",
+      "nameEn": "Wheel Cleaning Track S140 (140 mm)",
+      "kind": "straight",
+      "category": "Zubehör",
+      "description": "Gerade 140 mm mit integrierter Radreinigungsvorrichtung",
+      "descriptionEn": "Straight 140 mm with integrated wheel cleaning pads",
+      "length": 140,
+      "gauge": 9
+    },
+    {
+      "id": "1421",
+      "name": "Prellbockgleis End Rail E (112 mm)",
+      "nameEn": "Buffer Stop End Track E (112 mm)",
+      "kind": "buffer-stop",
+      "category": "Zubehör",
+      "description": "Endgleis E (112 mm) mit Stahl-Prellbock",
+      "descriptionEn": "End track E (112 mm) with steel-frame buffer stop",
+      "length": 112,
+      "gauge": 9
+    },
+    {
+      "id": "1422",
+      "name": "Prellbockgleis End Rail E beleuchtet (LED, 112 mm)",
+      "nameEn": "Illuminated Buffer Stop End Track E (LED, 112 mm)",
+      "kind": "buffer-stop",
+      "category": "Zubehör",
+      "description": "Endgleis E (112 mm) mit rot beleuchtetem LED-Prellbock",
+      "descriptionEn": "End track E (112 mm) with red illuminated LED buffer stop",
+      "length": 112,
+      "gauge": 9
+    },
+    {
+      "id": "1423",
+      "name": "Prellbockgleis End Rail E beleuchtet Typ 2 (LED, 112 mm)",
+      "nameEn": "Illuminated Buffer Stop End Track E Type 2 (LED, 112 mm)",
+      "kind": "buffer-stop",
+      "category": "Zubehör",
+      "description": "Endgleis E Typ 2 (112 mm) mit beleuchtetem LED-Prellbock und Dämpfer",
+      "descriptionEn": "End track E Type 2 (112 mm) with illuminated LED buffer stop and buffer damper",
+      "length": 112,
+      "gauge": 9
+    },
+    {
+      "id": "1633",
+      "name": "TCS Elektro-Drehscheibe II N-AT212-15",
+      "nameEn": "TCS Electric Turntable II N-AT212-15",
+      "kind": "turntable",
+      "category": "Zubehör",
+      "description": "Elektrische Drehscheibe mit 24 Gleisabgängen im 15°-Raster, Gesamtdurchmesser 212 mm",
+      "descriptionEn": "Electric turntable with 24 track exits at 15° increments, total diameter 212 mm",
+      "length": 212,
+      "radius": 106,
+      "angle": 15,
+      "gauge": 9,
+      "localConnectors": [
+        {
+          "x": 106,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "x": 102.39,
+          "y": 27.43,
+          "angle": 15
+        },
+        {
+          "x": 91.8,
+          "y": 53,
+          "angle": 30
+        },
+        {
+          "x": 74.95,
+          "y": 74.95,
+          "angle": 45
+        },
+        {
+          "x": 53,
+          "y": 91.8,
+          "angle": 60
+        },
+        {
+          "x": 27.43,
+          "y": 102.39,
+          "angle": 75
+        },
+        {
+          "x": 0,
+          "y": 106,
+          "angle": 90
+        },
+        {
+          "x": -27.43,
+          "y": 102.39,
+          "angle": 105
+        },
+        {
+          "x": -53,
+          "y": 91.8,
+          "angle": 120
+        },
+        {
+          "x": -74.95,
+          "y": 74.95,
+          "angle": 135
+        },
+        {
+          "x": -91.8,
+          "y": 53,
+          "angle": 150
+        },
+        {
+          "x": -102.39,
+          "y": 27.43,
+          "angle": 165
+        },
+        {
+          "x": -106,
+          "y": 0,
+          "angle": 180
+        },
+        {
+          "x": -102.39,
+          "y": -27.43,
+          "angle": 195
+        },
+        {
+          "x": -91.8,
+          "y": -53,
+          "angle": 210
+        },
+        {
+          "x": -74.95,
+          "y": -74.95,
+          "angle": 225
+        },
+        {
+          "x": -53,
+          "y": -91.8,
+          "angle": 240
+        },
+        {
+          "x": -27.43,
+          "y": -102.39,
+          "angle": 255
+        },
+        {
+          "x": 0,
+          "y": -106,
+          "angle": 270
+        },
+        {
+          "x": 27.43,
+          "y": -102.39,
+          "angle": 285
+        },
+        {
+          "x": 53,
+          "y": -91.8,
+          "angle": 300
+        },
+        {
+          "x": 74.95,
+          "y": -74.95,
+          "angle": 315
+        },
+        {
+          "x": 91.8,
+          "y": -53,
+          "angle": 330
+        },
+        {
+          "x": 102.39,
+          "y": -27.43,
+          "angle": 345
+        }
+      ]
+    }
+  ]
+}

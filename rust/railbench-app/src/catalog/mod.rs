@@ -60,6 +60,7 @@ const TRACK_CATALOG_JSONS: &[(&str, &str)] = &[
     ("fleischmann-piccolo-n", include_str!("../../assets/catalogs/fleischmann-piccolo-n.json")),
     ("minitrix-n", include_str!("../../assets/catalogs/minitrix-n.json")),
     ("kato-unitrack-n", include_str!("../../assets/catalogs/kato-unitrack-n.json")),
+    ("tomix-finetrack-n", include_str!("../../assets/catalogs/tomix-finetrack-n.json")),
     ("peco-streamline-n-code55", include_str!("../../assets/catalogs/peco-streamline-n-code55.json")),
     ("bachmann-ez-track-n", include_str!("../../assets/catalogs/bachmann-ez-track-n.json")),
     ("tillig-tt", include_str!("../../assets/catalogs/tillig-tt.json")),

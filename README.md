@@ -52,7 +52,7 @@ See [Build & Binary Execution Guide](docs/BUILD_GUIDE.md) for prerequisites and 
 
 ## Key Capabilities
 
-* **Multi-Scale Track & Street Catalogs**: Built-in track systems across **H0, TT, N, Z, 0, 1, and G** (Märklin C/K/M/1/Z, Trix, Piko, Roco, Tillig, Kuehn, Peco, Kato, Bachmann, Fleischmann, Rokuhan, Lenz, LGB) plus H0–G road catalogs and custom XML/CSV catalog import.
+* **Multi-Scale Track & Street Catalogs**: Built-in track systems across **H0, TT, N, Z, 0, 1, and G** (Märklin C/K/M/1/Z, Trix, Piko, Roco, Tillig, Kuehn, Peco, Kato, Tomix, Bachmann, Fleischmann, Rokuhan, Lenz, LGB) plus H0–G road catalogs and custom XML/CSV catalog import.
 * **2D CAD Canvas & Table/Layer Sketcher**: Magnetic snap connections, flex-track bending & grade calculation, marquee & tab-scoped selection, polygon/rectangle table sketcher, and millimeter rulers.
 * **Hardware-Accelerated 3D Viewer (`wgpu`)**: 360° × 180° orbit camera with interactive CAD ViewCube, procedural buildings & depot sheds (with transparent shed roof inspection), catenary wiring, bridges, tunnels, 24h day/night lighting, and `.glb`/`.gltf` custom model import.
 * **Terrain Sculpting & Auto-Tunnels**: Interactive heightfield raise/lower/smooth/flatten/grade brushes, biome painting, mountain ridges, and automatic track tunnel cutouts.

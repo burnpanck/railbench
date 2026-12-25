@@ -429,7 +429,7 @@ pub(super) fn render_tab_advanced(
                     "**H0 (1:87)**: Maerklin C-Gleis, Maerklin K-Gleis, Maerklin M-Gleis, Trix C-Gleis",
                     "**H0 (1:87)**: Piko A-Gleis, Roco Line, Tillig Elite, Peco Streamline Code 100, Kato Unitrack H0, Bachmann E-Z Track H0",
                     "**TT (1:120)**: Tillig TT Modellgleis, Tillig TT Bettungsgleis, Kuehn TT Gleis",
-                    "**N (1:160)**: Fleischmann Piccolo, Minitrix, Kato Unitrack N, Peco Streamline N Code 55, Bachmann E-Z Track N",
+                    "**N (1:160)**: Fleischmann Piccolo, Minitrix, Kato Unitrack N, Tomix Fine Track N, Peco Streamline N Code 55, Bachmann E-Z Track N",
                     "**Z (1:220)**: Maerklin mini-club, Rokuhan Z",
                     "**0 / 1 / G**: Lenz Spur 0, Maerklin Spur 1, LGB Spur G + 7 Strassensysteme (H0-G)",
                 ]
@@ -438,7 +438,7 @@ pub(super) fn render_tab_advanced(
                     "**H0 (1:87)**: Maerklin C-Track, Maerklin K-Track, Maerklin M-Track, Trix C-Track",
                     "**H0 (1:87)**: Piko A-Track, Roco Line, Tillig Elite, Peco Streamline Code 100, Kato Unitrack HO, Bachmann E-Z Track H0",
                     "**TT (1:120)**: Tillig TT Model Track, Tillig TT Roadbed Track, Kuehn TT Track",
-                    "**N (1:160)**: Fleischmann Piccolo, Minitrix, Kato Unitrack N, Peco Streamline N Code 55, Bachmann E-Z Track N",
+                    "**N (1:160)**: Fleischmann Piccolo, Minitrix, Kato Unitrack N, Tomix Fine Track N, Peco Streamline N Code 55, Bachmann E-Z Track N",
                     "**Z (1:220)**: Maerklin mini-club, Rokuhan Z",
                     "**0 / 1 / G**: Lenz Scale 0, Maerklin Scale 1, LGB Scale G + 7 Street Systems (H0-G)",
                 ]
@@ -465,7 +465,7 @@ pub(super) fn render_tab_advanced(
 
             ui.label(
                 RichText::new(if is_de {
-                    "Lizenziert unter der GNU General Public License v3 (GPLv3). Alle eingebauten prozeduralen 3D-Modelle sind quelloffen und frei nutzbar. Alle Gleismarken (Maerklin, Trix, Piko, Roco, Fleischmann, Tillig, Kato, Lenz, LGB) sind Warenzeichen der jeweiligen Hersteller."
+                    "Lizenziert unter der GNU General Public License v3 (GPLv3). Alle eingebauten prozeduralen 3D-Modelle sind quelloffen und frei nutzbar. Alle Gleismarken (Maerklin, Trix, Piko, Roco, Fleischmann, Tillig, Kato, Tomix, Lenz, LGB) sind Warenzeichen der jeweiligen Hersteller."
                 } else {
                     "Licensed under the GNU General Public License v3 (GPLv3). All built-in procedural 3D models are open source and royalty-free. Track product names and brands are trademarks of their respective manufacturers."
                 })

@@ -267,3 +267,56 @@ fn all_builtin_models_and_key_actions_have_english_labels() {
         assert!(!k.desc_en.trim().is_empty(), "empty desc_en for key {}", k.id);
     }
 }
+
+#[test]
+fn tomix_finetrack_n_catalog_geometry_and_special_entries() {
+    let cats = builtin_catalogs();
+    let tomix = cats
+        .iter()
+        .find(|c| c.id == "tomix-finetrack-n")
+        .expect("tomix-finetrack-n built-in catalog");
+    assert_eq!(tomix.scale, "N");
+    assert_eq!(tomix.gauge, Some(9.0));
+    assert_eq!(tomix.has_roadbed, Some(true));
+    assert_eq!(tomix.conductors, Some(2));
+    assert!(tomix.entries.len() >= 50);
+
+    // Mini Rail curves (C103, C140, C177) and Mini Turnouts (N-PR/PL140-30)
+    let c140_30 = find_entry(&cats, "1112-30").expect("C140-30");
+    assert_eq!(c140_30.radius, Some(140.0));
+    assert_eq!(c140_30.angle, Some(30.0));
+    let mini_pr = find_entry(&cats, "1231").expect("N-PR140-30");
+    let mini_conns = local_connectors(mini_pr);
+    assert_eq!(mini_conns.len(), 3);
+    assert!((mini_conns[1].x - 70.0).abs() < 1e-6);
+    assert!((mini_conns[2].x - 70.0).abs() < 1e-6);
+    assert!((mini_conns[2].angle - 30.0).abs() < 1e-6);
+
+    // Double crossover N-PX280 maintains exact 37 mm parallel track spacing
+    let px280 = find_entry(&cats, "1247").expect("N-PX280");
+    let px_conns = local_connectors(px280);
+    assert_eq!(px_conns.len(), 4);
+    assert!((px_conns[1].x - 280.0).abs() < 1e-6 && px_conns[1].y.abs() < 1e-6);
+    assert!(px_conns[2].x.abs() < 1e-6 && (px_conns[2].y - 37.0).abs() < 1e-6);
+    assert!((px_conns[3].x - 280.0).abs() < 1e-6 && (px_conns[3].y - 37.0).abs() < 1e-6);
+
+    // Symmetrical Y-turnout N-PY280-15 branches +/-15 deg
+    let py280 = find_entry(&cats, "1240").expect("N-PY280-15");
+    let py_conns = local_connectors(py280);
+    assert_eq!(py_conns.len(), 3);
+    assert!((py_conns[1].y + py_conns[2].y).abs() < 1e-6);
+    assert!((py_conns[1].angle - 345.0).abs() < 1e-6);
+    assert!((py_conns[2].angle - 15.0).abs() < 1e-6);
+
+    // TCS Electric Turntable II has 24 explicit 15 deg exits around R=106 mm
+    let tt = find_entry(&cats, "1633").expect("1633 turntable");
+    assert_eq!(tt.local_connectors.as_ref().map(|v| v.len()), Some(24));
+
+    // Functional tracks & illuminated buffers
+    assert!(is_feeder_entry(find_entry(&cats, "5534").expect("5534 feeder")));
+    assert!(is_isolating_entry(find_entry(&cats, "1671").expect("1671 gap track")));
+    assert!(is_uncoupler_entry(find_entry(&cats, "1521").expect("1521 uncoupler")));
+    assert!(is_buffer_stop_entry(find_entry(&cats, "1421").expect("1421 buffer")));
+    assert!(is_illuminated_buffer_entry(find_entry(&cats, "1422").expect("1422 LED buffer")));
+    assert!(is_illuminated_buffer_entry(find_entry(&cats, "1423").expect("1423 LED buffer")));
+}

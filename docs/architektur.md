@@ -73,7 +73,7 @@ flowchart TD
 
 ### 3.2 `rust/railbench-app/src/` – Native UI, Rendering & Simulation
 * **App-Kern**: `main.rs`, `app_state.rs`, `app_update.rs`, `app_actions.rs`, `app_editing.rs`, `app_selection_ops.rs`, `app_shortcuts.rs`, `app_io.rs`, `perf_monitor.rs`, `theme.rs`, `i18n.rs`.
-* **Eingebettete Daten & Kataloge**: `catalog/` mit **23 Gleis-** und **7 Straßensystemen** aus [`rust/railbench-app/assets/catalogs/`](../rust/railbench-app/assets/catalogs/) sowie Hilfe-Grafiken aus [`rust/railbench-app/assets/help/`](../rust/railbench-app/assets/help/).
+* **Eingebettete Daten & Kataloge**: `catalog/` mit **24 Gleis-** und **7 Straßensystemen** aus [`rust/railbench-app/assets/catalogs/`](../rust/railbench-app/assets/catalogs/) sowie Hilfe-Grafiken aus [`rust/railbench-app/assets/help/`](../rust/railbench-app/assets/help/).
 * **2D-CAD & Werkzeuge**: `canvas2d/`, `board_tools/`, `cad_tools/`, `terrain_tools/`, `ramp_tools/`, `power_sim.rs`.
 * **3D-Engine (`wgpu`) & Gebäude**: `viewer3d/` (inkl. `gpu/`, `viewcube/`, `edit3d/`, `cab_viewport.rs`), `model_tools/`, `models3d_mesh/`, `bridges_3d/`, `tunnels_3d/`, `turntables_3d/`, `trains_3d/`.
 * **Oberfläche (`ui_panels/`)**: `top_bar_menu.rs`, `top_bar_quick.rs`, `left_tabs.rs`, `catalog_tab.rs`, `terrain_tab.rs`, `board_tab.rs`, `bom_tab.rs`, `right_sidebar.rs`, `selection_bar.rs`, `height_panel/`, `export_dialog.rs`, `help_dialog.rs`, `cab_window/`, `dialogs.rs`, `extra_dialogs.rs`, `settings_help_dialogs.rs`, `welcome_demo_dialogs.rs`.

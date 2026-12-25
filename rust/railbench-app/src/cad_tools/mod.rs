@@ -78,6 +78,9 @@ impl CadToolsState {
         if lower.contains("roco-line") {
             return 61.6;
         }
+        if lower.contains("tomix") {
+            return 37.0;
+        }
         match scale.to_ascii_uppercase().as_str() {
             "TT" => 43.0,
             "N" => 33.6,
@@ -766,6 +769,32 @@ mod tests {
         assert!((par_str.transform.y - (-64.3)).abs() < 0.01);
         // R1 (360mm) offset outward (-1) snaps to Maerklin R2 (437.5mm -> wait: +64.3 = 424.3 matches R2 437.5 within 18mm!)
         assert_eq!(par_crv.catalog_id, "24230");
+    }
+
+    #[test]
+    fn parallel_track_generator_snaps_tomix_finetrack_and_mini_rail_at_37mm() {
+        assert!((CadToolsState::default_spacing_for_catalog("N", "tomix-finetrack-n") - 37.0).abs() < 1e-6);
+
+        let catalogs = builtin_catalogs();
+        let c280 = find_entry(&catalogs, "1851").unwrap();
+        let c140 = find_entry(&catalogs, "1112-60").unwrap();
+        let mut layout = h0_layout_with_board(2000.0, 1000.0);
+        layout.scale = "N".into();
+        let p_std = create_piece("p_std".into(), c280, Transform { x: 0.0, y: 0.0, rotation: 0.0 }, None);
+        let p_mini = create_piece("p_mini".into(), c140, Transform { x: 400.0, y: 0.0, rotation: 0.0 }, None);
+        layout.pieces = vec![p_std, p_mini];
+        let sel = HashSet::from(["p_std".into(), "p_mini".into()]);
+        let mut seq = 30u64;
+
+        let created = generate_parallel_tracks(&mut layout, &catalogs, &sel, 37.0, -1.0, &mut seq).unwrap();
+        assert_eq!(created.len(), 2);
+        let created_ids: Vec<&str> = created
+            .iter()
+            .map(|id| layout.pieces.iter().find(|p| &p.id == id).unwrap().catalog_id.as_str())
+            .collect();
+        // C280-45 + 37 mm -> C317-45 (1852); Mini C140-60 + 37 mm -> Mini C177-60 (1113-60)
+        assert!(created_ids.contains(&"1852"), "expected C317-45 (1852), got {created_ids:?}");
+        assert!(created_ids.contains(&"1113-60"), "expected C177-60 (1113-60), got {created_ids:?}");
     }
 
     #[test]

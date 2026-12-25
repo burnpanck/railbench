@@ -210,10 +210,16 @@ impl RailbenchApp {
             if let Some(p) = self.layout.pieces.iter().find(|pc| &pc.id == first_id) {
                 let is_default = (self.cad_tools.parallel_spacing_mm - 64.3).abs() < 0.05;
                 if is_default {
+                    let owner_catalog_id = self
+                        .catalogs
+                        .iter()
+                        .find(|c| c.entries.iter().any(|e| e.id == p.catalog_id))
+                        .map(|c| c.id.as_str())
+                        .unwrap_or(p.catalog_id.as_str());
                     self.cad_tools.parallel_spacing_mm =
                         cad_tools::CadToolsState::default_spacing_for_catalog(
                             &self.layout.scale,
-                            &p.catalog_id,
+                            owner_catalog_id,
                         );
                 }
             }
