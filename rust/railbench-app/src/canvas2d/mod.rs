@@ -97,6 +97,20 @@ impl Camera2D {
             rect.height() * 0.5 - (cy as f32) * self.zoom,
         );
     }
+
+    pub fn zoom_at(&mut self, rect: Rect, anchor: Pos2, factor: f32) {
+        if !factor.is_finite() || factor <= 0.0 || factor == 1.0 {
+            return;
+        }
+        let next = (self.zoom * factor).clamp(0.04, 15.0);
+        if next == self.zoom {
+            return;
+        }
+        let before = self.screen_to_world(rect, anchor);
+        self.zoom = next;
+        self.offset.x = anchor.x - rect.min.x - (before.x as f32) * self.zoom;
+        self.offset.y = anchor.y - rect.min.y - (before.y as f32) * self.zoom;
+    }
 }
 
 #[derive(Default)]

@@ -16,6 +16,7 @@ mod macos_menu;
 mod model_tools;
 mod object_types;
 mod models3d_mesh;
+mod nav_gestures;
 mod perf_monitor;
 mod power_sim;
 mod ramp_tools;

@@ -60,23 +60,32 @@ pub fn draw_canvas_2d(
     let bg = crate::theme::palette(dark_mode).canvas_bg;
     painter.rect_filled(rect, 0.0, bg);
 
-    // Scroll wheel: Shift+Wheel adjusts terrain brush radius, Ctrl+Wheel adjusts strength when active; otherwise zoom
-    if response.hovered() {
-        let scroll_y = ui.input(|i| i.smooth_scroll_delta.y);
-        if scroll_y.abs() > 0.01 {
-            if terrain_brush.active && ui.input(|i| i.modifiers.shift) {
-                terrain_brush.adjust_radius(if scroll_y > 0.0 { 20.0 } else { -20.0 });
-            } else if terrain_brush.active && ui.input(|i| i.modifiers.ctrl || i.modifiers.mac_cmd) {
-                terrain_brush.adjust_strength(if scroll_y > 0.0 { 0.08 } else { -0.08 });
-            } else {
-                let factor = (1.0 + scroll_y * 0.0018).clamp(0.75, 1.35);
-                if let Some(pointer) = ui.input(|i| i.pointer.hover_pos()) {
-                    let before = camera.screen_to_world(rect, pointer);
-                    camera.zoom = (camera.zoom * factor).clamp(0.04, 15.0);
-                    camera.offset.x = pointer.x - rect.min.x - (before.x as f32) * camera.zoom;
-                    camera.offset.y = pointer.y - rect.min.y - (before.y as f32) * camera.zoom;
+    // Scroll wheel & trackpad: Shift+Wheel adjusts terrain brush radius, Ctrl+Wheel adjusts
+    // strength when active; on macOS, two-finger scroll pans and Cmd/Ctrl+scroll or pinch zooms.
+    let hovered = response.hovered();
+    let nav = crate::nav_gestures::read_scroll_and_pinch(
+        ui.ctx(),
+        egui::Id::new("canvas2d_scroll_gesture"),
+        terrain_brush.active,
+        false,
+        hovered,
+    );
+    if hovered {
+        if terrain_brush.active {
+            let scroll_y = ui.input(|i| i.smooth_scroll_delta.y);
+            if scroll_y.abs() > 0.01 {
+                if ui.input(|i| i.modifiers.shift) {
+                    terrain_brush.adjust_radius(if scroll_y > 0.0 { 20.0 } else { -20.0 });
+                } else if ui.input(|i| i.modifiers.ctrl || i.modifiers.mac_cmd) {
+                    terrain_brush.adjust_strength(if scroll_y > 0.0 { 0.08 } else { -0.08 });
                 }
             }
+        }
+        camera.offset += nav.pan;
+        let zoom_factor = nav.zoom_factor_2d();
+        if zoom_factor.is_finite() && zoom_factor > 0.0 && zoom_factor != 1.0 {
+            let anchor = ui.input(|i| i.pointer.hover_pos()).unwrap_or(rect.center());
+            camera.zoom_at(rect, anchor, zoom_factor);
         }
     }
 

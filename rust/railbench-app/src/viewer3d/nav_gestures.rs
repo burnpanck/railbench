@@ -6,62 +6,6 @@
 
 use super::*;
 
-/// A pause this long (seconds) ends a scroll gesture; the next event starts a new one.
-const GESTURE_IDLE_SECS: f64 = 0.15;
-
-#[derive(Clone, Copy, PartialEq, Debug)]
-enum ScrollAction {
-    Ignore,
-    Pan,
-    Orbit,
-    Zoom,
-}
-
-/// The scroll in progress. It keeps its action until a pause, so releasing a modifier during
-/// momentum or egui's smoothing does not turn it into something else. Pressing one does.
-#[derive(Clone, Copy)]
-struct ScrollGesture {
-    action: ScrollAction,
-    precise: bool,
-    hovered: bool,
-    modifiers: egui::Modifiers,
-    last_event_time: f64,
-}
-
-impl ScrollGesture {
-    /// Whether a scroll event at `time` belongs to this gesture rather than starting a new one.
-    fn continues(&self, precise: bool, m: egui::Modifiers, hovered: bool, time: f64) -> bool {
-        let old = self.modifiers;
-        let pressed = (m.alt && !old.alt)
-            || (m.shift && !old.shift)
-            || (m.ctrl && !old.ctrl)
-            || (m.mac_cmd && !old.mac_cmd);
-        // Wheel notches have no momentum, so turning the wheel while entering the view works.
-        let wheel_entered = !precise && hovered && !self.hovered;
-        self.precise == precise
-            && !pressed
-            && !wheel_entered
-            && time - self.last_event_time < GESTURE_IDLE_SECS
-    }
-}
-
-fn action_for(precise: bool, m: egui::Modifiers, sculpt_mode: bool, hovered: bool) -> ScrollAction {
-    let brush_modifier = m.shift || m.ctrl || m.command || m.mac_cmd;
-    if !hovered || (sculpt_mode && brush_modifier) {
-        ScrollAction::Ignore
-    } else if !precise {
-        ScrollAction::Zoom
-    } else if m.shift {
-        ScrollAction::Ignore
-    } else if m.ctrl || m.mac_cmd {
-        ScrollAction::Zoom
-    } else if m.alt {
-        ScrollAction::Orbit
-    } else {
-        ScrollAction::Pan
-    }
-}
-
 /// Applies this frame's scroll and pinch input to `camera`. Call it every frame, hovered or not,
 /// so that scrolls started over another panel are recognized.
 pub(super) fn apply_scroll_and_pinch(
@@ -81,63 +25,28 @@ fn apply_with(
     hovered: bool,
     trackpad_navigation: bool,
 ) {
-    let id = egui::Id::new("viewer3d_scroll_gesture");
-    let mut gesture = ctx.data(|d| d.get_temp::<ScrollGesture>(id));
-    let mut precise_delta = egui::Vec2::ZERO;
-    let mut pinch = 1.0_f32;
-
-    let (wheel_y, wheel_zoom) = ctx.input(|i| {
-        for event in &i.events {
-            match event {
-                egui::Event::MouseWheel { unit, delta, modifiers } => {
-                    let precise = trackpad_navigation && *unit == egui::MouseWheelUnit::Point;
-                    let action = match gesture {
-                        Some(g) if g.continues(precise, *modifiers, hovered, i.time) => g.action,
-                        _ => action_for(precise, *modifiers, sculpt_mode, hovered),
-                    };
-                    gesture = Some(ScrollGesture {
-                        action,
-                        precise,
-                        hovered,
-                        modifiers: *modifiers,
-                        last_event_time: i.time,
-                    });
-                    if precise {
-                        precise_delta += *delta;
-                    }
-                }
-                egui::Event::Zoom(factor) => pinch *= *factor,
-                _ => {}
-            }
-        }
-        // egui's own zoom factor covers Ctrl/Cmd+wheel, but also pinches (handled above) and
-        // touchscreens, where the first finger already drags the view.
-        let zoom = if i.multi_touch().is_some() { 1.0 } else { i.zoom_delta() / pinch };
-        (i.smooth_scroll_delta.y, zoom)
-    });
-    if let Some(g) = gesture {
-        ctx.data_mut(|d| d.insert_temp(id, g));
-    }
+    let nav = crate::nav_gestures::read_scroll_and_pinch_with(
+        ctx,
+        egui::Id::new("viewer3d_scroll_gesture"),
+        sculpt_mode,
+        true,
+        hovered,
+        trackpad_navigation,
+    );
     if !hovered {
         return;
     }
 
-    match gesture {
-        Some(ScrollGesture { action, precise: true, .. }) => match action {
-            ScrollAction::Ignore => {}
-            ScrollAction::Pan => camera.pan_by_screen_delta(precise_delta),
-            ScrollAction::Orbit => camera.orbit_by_screen_delta(precise_delta),
-            ScrollAction::Zoom => zoom_in(camera, (precise_delta.y / 200.0).exp()),
-        },
-        Some(ScrollGesture { action: ScrollAction::Zoom, precise: false, .. }) => {
-            if wheel_y.abs() > 0.01 {
-                camera.zoom_by_distance_factor((1.0 - wheel_y * 0.0018).clamp(0.75, 1.35));
-            }
-            zoom_in(camera, wheel_zoom);
-        }
-        _ => {}
+    if nav.pan != egui::Vec2::ZERO {
+        camera.pan_by_screen_delta(nav.pan);
     }
-    zoom_in(camera, pinch);
+    if nav.orbit != egui::Vec2::ZERO {
+        camera.orbit_by_screen_delta(nav.orbit);
+    }
+    if nav.wheel_y.abs() > 0.01 {
+        camera.zoom_by_distance_factor((1.0 - nav.wheel_y * 0.0018).clamp(0.75, 1.35));
+    }
+    zoom_in(camera, nav.zoom_magnification);
 }
 
 fn zoom_in(camera: &mut Camera3D, magnification: f32) {

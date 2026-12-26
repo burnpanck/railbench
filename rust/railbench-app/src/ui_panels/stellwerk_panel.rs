@@ -654,11 +654,18 @@ fn draw_stellwerk_pane(
             view.1[0] += d.x;
             view.1[1] += d.y;
         }
-        if resp.hovered() {
-            let scroll = ui.input(|i| i.smooth_scroll_delta.y);
-            if scroll.abs() > 0.01 {
-                view.0 = (view.0 * (1.0 + scroll * 0.0018).clamp(0.75, 1.35)).clamp(0.25, 6.0);
-            }
+        let nav = crate::nav_gestures::read_scroll_and_pinch(
+            ui.ctx(),
+            egui::Id::new(("stellwerk_scroll_gesture", pane_key)),
+            false,
+            false,
+            resp.hovered(),
+        );
+        view.1[0] += nav.pan.x;
+        view.1[1] += nav.pan.y;
+        let zoom_factor = nav.zoom_factor_2d();
+        if zoom_factor.is_finite() && zoom_factor > 0.0 && zoom_factor != 1.0 {
+            view.0 = (view.0 * zoom_factor).clamp(0.25, 6.0);
         }
         let (pane_zoom, pane_pan) = *view;
 
