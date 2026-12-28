@@ -320,3 +320,185 @@ fn tomix_finetrack_n_catalog_geometry_and_special_entries() {
     assert!(is_illuminated_buffer_entry(find_entry(&cats, "1422").expect("1422 LED buffer")));
     assert!(is_illuminated_buffer_entry(find_entry(&cats, "1423").expect("1423 LED buffer")));
 }
+
+#[test]
+fn geometry_sort_orders_categories_and_places_specials_behind_normals() {
+    let cats = builtin_catalogs();
+    let tomix = cats
+        .iter()
+        .find(|c| c.id == "tomix-finetrack-n")
+        .expect("tomix-finetrack-n");
+
+    let mut entries: Vec<&CatalogEntry> = tomix.entries.iter().collect();
+    entries.sort_by(|a, b| compare_catalog_entries_by_geometry(a, b));
+
+    // Canonical category order: Geraden -> Bögen -> Weichen -> Kreuzungen -> Anschluss -> Funktionsgleise -> Zubehör
+    let mut seen_ranks = Vec::new();
+    for e in &entries {
+        let r = canonical_category_rank(&e.category);
+        if seen_ranks.last().copied() != Some(r) {
+            seen_ranks.push(r);
+        }
+    }
+    assert_eq!(seen_ranks, vec![0, 1, 2, 3, 4, 5, 6]);
+
+    // Straights: normal fixed lengths ascending first, then special adapter/variable straights
+    let straight_ids: Vec<&str> = entries
+        .iter()
+        .filter(|e| e.category == "Geraden")
+        .map(|e| e.id.as_str())
+        .collect();
+    assert_eq!(
+        straight_ids,
+        vec![
+            "1099-18.5",
+            "1099-33",
+            "1804",
+            "1803",
+            "1805",
+            "1801",
+            "1806",
+            "1802",
+            "1529",
+            "1525",
+        ]
+    );
+    assert!(!is_special_straight_entry(find_entry(&cats, "1802").unwrap()));
+    assert!(is_special_straight_entry(find_entry(&cats, "1525").unwrap()));
+    assert!(is_special_straight_entry(find_entry(&cats, "1529").unwrap()));
+
+    // Curves: standard Fine Track radii (C243..C605) ascending before Mini/Super-Mini (C103..C177)
+    let curve_ids: Vec<&str> = entries
+        .iter()
+        .filter(|e| e.category == "Bögen")
+        .map(|e| e.id.as_str())
+        .collect();
+    assert_eq!(
+        curve_ids,
+        vec![
+            "1863",
+            "1855",
+            "1854",
+            "1851",
+            "1197",
+            "1852",
+            "1864",
+            "1856",
+            "1865",
+            "1858",
+            "1199",
+            "1853",
+            "1870",
+            "1111-30",
+            "1111-60",
+            "1112-30",
+            "1112-60",
+            "1113-30",
+            "1113-60",
+        ]
+    );
+    assert!(!is_special_curve_entry(find_entry(&cats, "1855").unwrap()));
+    assert!(is_special_curve_entry(find_entry(&cats, "1112-60").unwrap()));
+
+    // Turnouts: standard electric -> manual -> Mini -> Y -> 3-way -> curved, with L/R pairs adjacent
+    let turnout_ids: Vec<&str> = entries
+        .iter()
+        .filter(|e| e.category == "Weichen")
+        .map(|e| e.id.as_str())
+        .collect();
+    assert_eq!(
+        turnout_ids,
+        vec![
+            "1271", "1272", "1273", "1274", "1225", "1226", "1231", "1232", "1240", "1261",
+            "1262", "1278", "1279",
+        ]
+    );
+
+    // Crossings: plain crossings -> double slips -> double crossover
+    let crossing_ids: Vec<&str> = entries
+        .iter()
+        .filter(|e| e.category == "Kreuzungen")
+        .map(|e| e.id.as_str())
+        .collect();
+    assert_eq!(
+        crossing_ids,
+        vec!["1322", "1323", "1321", "1324", "1245", "1246", "1247"]
+    );
+
+    // Cross-catalog checks: Kato Compact curves, Märklin K curved control track, Fleischmann flex/adjustable
+    assert!(is_special_curve_entry(find_entry(&cats, "20-174").expect("Kato R150 Compact")));
+    assert!(is_special_curve_entry(find_entry(&cats, "2299-B").expect("Maerklin K curved control")));
+    assert!(is_special_straight_entry(find_entry(&cats, "9108").expect("Fleischmann adjustable")));
+    assert!(is_special_straight_entry(find_entry(&cats, "9106").expect("Fleischmann flex")));
+}
+
+#[test]
+fn tomix_catalog_uses_explicit_semantic_colors() {
+    let cats = builtin_catalogs();
+    let tomix = cats
+        .iter()
+        .find(|c| c.id == "tomix-finetrack-n")
+        .expect("tomix-finetrack-n");
+
+    for entry in &tomix.entries {
+        let raw = entry
+            .color
+            .as_deref()
+            .unwrap_or_else(|| panic!("missing explicit color on Tomix {}", entry.id));
+        let parsed = crate::blueprint_colors::parse_hex_rgb(raw)
+            .unwrap_or_else(|| panic!("invalid hex color {raw} on Tomix {}", entry.id));
+        assert_eq!(
+            crate::blueprint_colors::get_entry_blueprint_color(Some(entry), &entry.id).hex,
+            parsed
+        );
+    }
+
+    // L/R pairs share identical colors
+    for (a, b) in [
+        ("1271", "1272"),
+        ("1225", "1226"),
+        ("1273", "1274"),
+        ("1231", "1232"),
+        ("1261", "1262"),
+        ("1278", "1279"),
+        ("1322", "1323"),
+        ("1245", "1246"),
+    ] {
+        assert_eq!(
+            find_entry(&cats, a).unwrap().color,
+            find_entry(&cats, b).unwrap().color,
+            "L/R pair {a}/{b} should share identical color"
+        );
+    }
+
+    // Angle variants of the same curve radius differ subtly (distinct hex, lighter shorter angle)
+    for (wide, narrow) in [
+        ("1855", "1863"),
+        ("1851", "1854"),
+        ("1852", "1197"),
+        ("1856", "1864"),
+        ("1858", "1865"),
+        ("1853", "1199"),
+        ("1111-60", "1111-30"),
+        ("1112-60", "1112-30"),
+        ("1113-60", "1113-30"),
+    ] {
+        let cw = crate::blueprint_colors::get_entry_blueprint_color(
+            find_entry(&cats, wide),
+            wide,
+        );
+        let cn = crate::blueprint_colors::get_entry_blueprint_color(
+            find_entry(&cats, narrow),
+            narrow,
+        );
+        assert_ne!(cw.hex, cn.hex, "angle variants {wide}/{narrow} should differ subtly");
+        let lum = |c: crate::blueprint_colors::BlueprintColor| {
+            let [r, g, b] = c.rgb_f32();
+            0.299 * r + 0.587 * g + 0.114 * b
+        };
+        assert!(
+            lum(cn) > lum(cw),
+            "shorter angle {narrow} should be subtly lighter than {wide}"
+        );
+    }
+}

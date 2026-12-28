@@ -1,4 +1,5 @@
 use eframe::egui::Color32;
+use railbench_core::types::CatalogEntry;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BlueprintColor {
@@ -59,6 +60,39 @@ pub const BLUEPRINT_PALETTE: [BlueprintColor; 18] = [
     BlueprintColor { hex: 0x475569, badge_bg: 0x334155, border: 0x94a3b8 }, // Slate
 ];
 
+/// Parses a `#rrggbb` or `rrggbb` hex string into a 24-bit RGB integer.
+pub fn parse_hex_rgb(raw: &str) -> Option<u32> {
+    let trimmed = raw.trim().trim_start_matches('#');
+    if trimmed.len() != 6 || !trimmed.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    u32::from_str_radix(trimmed, 16).ok()
+}
+
+/// Builds a `BlueprintColor` (base fill, darkened badge background, lightened border) from a 24-bit RGB hex value.
+pub fn blueprint_color_from_hex(hex: u32) -> BlueprintColor {
+    let r = ((hex >> 16) & 0xff) as f32;
+    let g = ((hex >> 8) & 0xff) as f32;
+    let b = (hex & 0xff) as f32;
+    let pack = |cr: f32, cg: f32, cb: f32| -> u32 {
+        let ur = cr.round().clamp(0.0, 255.0) as u32;
+        let ug = cg.round().clamp(0.0, 255.0) as u32;
+        let ub = cb.round().clamp(0.0, 255.0) as u32;
+        (ur << 16) | (ug << 8) | ub
+    };
+    let badge_bg = pack(r * 0.80, g * 0.80, b * 0.80);
+    let border = pack(
+        r + (255.0 - r) * 0.36,
+        g + (255.0 - g) * 0.36,
+        b + (255.0 - b) * 0.36,
+    );
+    BlueprintColor {
+        hex,
+        badge_bg,
+        border,
+    }
+}
+
 /// Returns the deterministic Electron-compatible blueprint color for a track catalog ID.
 pub fn get_track_blueprint_color(catalog_id: &str) -> BlueprintColor {
     let mut hash: i32 = 0;
@@ -70,6 +104,21 @@ pub fn get_track_blueprint_color(catalog_id: &str) -> BlueprintColor {
     }
     let idx = (hash.wrapping_abs() as usize) % BLUEPRINT_PALETTE.len();
     BLUEPRINT_PALETTE[idx]
+}
+
+/// Returns the explicit catalog entry `color` when provided and valid, otherwise falls back
+/// to the deterministic ID-hash blueprint color.
+pub fn get_entry_blueprint_color(
+    entry: Option<&CatalogEntry>,
+    fallback_id: &str,
+) -> BlueprintColor {
+    if let Some(hex) = entry
+        .and_then(|e| e.color.as_deref())
+        .and_then(parse_hex_rgb)
+    {
+        return blueprint_color_from_hex(hex);
+    }
+    get_track_blueprint_color(fallback_id)
 }
 
 /// Darkens RGB channels equally toward black, matching `darkenColor()` in `src/render/track-render-utils.ts`.
@@ -120,5 +169,62 @@ mod tests {
         let desat = desaturate_electron_color32(sky, 0.72, 0.58);
         assert_eq!(desat.a(), 148);
         assert!(desat.r() > sky.r() && desat.b() < sky.b());
+    }
+
+    #[test]
+    fn explicit_entry_color_overrides_hash_and_invalid_falls_back() {
+        assert_eq!(parse_hex_rgb("#0891b2"), Some(0x0891b2));
+        assert_eq!(parse_hex_rgb("  #AABBCC "), Some(0xaabbcc));
+        assert_eq!(parse_hex_rgb("059669"), Some(0x059669));
+        assert_eq!(parse_hex_rgb("#12345"), None);
+        assert_eq!(parse_hex_rgb("#zzzzzz"), None);
+        assert_eq!(parse_hex_rgb(""), None);
+
+        let derived = blueprint_color_from_hex(0x0891b2);
+        assert_eq!(derived.hex, 0x0891b2);
+        assert_ne!(derived.badge_bg, derived.hex);
+        assert_ne!(derived.border, derived.hex);
+        assert!(derived.badge_bg_color32().b() < derived.color32().b());
+        assert!(derived.border_color32().r() > derived.color32().r());
+
+        let mut entry = CatalogEntry {
+            id: "24188".into(),
+            name: "Test".into(),
+            name_en: None,
+            kind: "straight".into(),
+            category: "Geraden".into(),
+            description: String::new(),
+            description_en: None,
+            length: Some(188.3),
+            width: None,
+            radius: None,
+            angle: None,
+            branch_radius: None,
+            branch_angle: None,
+            branch_length: None,
+            gauge: Some(16.5),
+            has_roadbed: None,
+            is_road: None,
+            road_width: None,
+            local_connectors: None,
+            color: Some("#059669".into()),
+        };
+
+        assert_eq!(get_entry_blueprint_color(Some(&entry), "24188").hex, 0x059669);
+
+        entry.color = Some("not-a-color".into());
+        assert_eq!(
+            get_entry_blueprint_color(Some(&entry), "24188"),
+            get_track_blueprint_color("24188")
+        );
+        entry.color = None;
+        assert_eq!(
+            get_entry_blueprint_color(Some(&entry), "24188"),
+            get_track_blueprint_color("24188")
+        );
+        assert_eq!(
+            get_entry_blueprint_color(None, "24188"),
+            get_track_blueprint_color("24188")
+        );
     }
 }

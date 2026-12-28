@@ -41,7 +41,7 @@ pub(super) fn draw_track_piece(
     };
     let rail_w = (1.6 * camera.zoom).max(1.0);
 
-    let bp = crate::blueprint_colors::get_track_blueprint_color(&piece.catalog_id);
+    let bp = crate::blueprint_colors::get_entry_blueprint_color(entry, &piece.catalog_id);
     let mut ballast_col = if is_road {
         Color32::from_rgb(55, 65, 81)
     } else if piece_power.is_some_and(|pr| pr.is_short_circuit) {

@@ -163,6 +163,7 @@ pub struct AppSettings {
     pub rotation_snap_locked: bool,
     pub power_sim_enabled: bool,
     pub selected_catalog_id: Option<String>,
+    pub catalog_sort_by_geometry: bool,
     pub active_sidebar_tab: String,
     pub camera_offset: Option<[f32; 2]>,
     pub camera_zoom: Option<f32>,
@@ -211,6 +212,7 @@ impl Default for AppSettings {
             rotation_snap_locked: false,
             power_sim_enabled: false,
             selected_catalog_id: None,
+            catalog_sort_by_geometry: true,
             active_sidebar_tab: "tracks".into(),
             camera_offset: None,
             camera_zoom: None,
@@ -615,6 +617,10 @@ impl AppSettings {
         if let Some(ref cid) = self.selected_catalog_id {
             root.insert("selected_catalog_id".into(), Value::String(cid.clone()));
         }
+        root.insert(
+            "catalog_sort_by_geometry".into(),
+            Value::Bool(self.catalog_sort_by_geometry),
+        );
         root.insert("active_sidebar_tab".into(), Value::String(self.active_sidebar_tab.clone()));
         if let Some(off) = self.camera_offset {
             root.insert("camera_offset".into(), Value::Array(vec![Value::from(off[0]), Value::from(off[1])]));
@@ -720,6 +726,9 @@ impl AppSettings {
         }
         if let Some(v) = map.get("color_mode").and_then(|v| v.as_str()) {
             s.color_mode = v.into();
+        }
+        if let Some(v) = map.get("catalog_sort_by_geometry").and_then(|v| v.as_bool()) {
+            s.catalog_sort_by_geometry = v;
         }
         if let Some(v) = map.get("show_labels").and_then(|v| v.as_bool()) {
             s.show_labels = v;
@@ -909,9 +918,11 @@ mod tests {
     #[test]
     fn settings_json_roundtrip_and_defaults() {
         let mut cfg = AppSettings::default();
+        assert!(cfg.catalog_sort_by_geometry);
         cfg.dark_mode = false;
         cfg.lang = "en".into();
         cfg.rotation_step = 15.0;
+        cfg.catalog_sort_by_geometry = false;
         cfg.startup_action = StartupAction::Demo;
         cfg.last_opened_path = Some("/tmp/demo.railbench".into());
         cfg.set_key(KeyAction::Toggle3D, "Ctrl+Shift+3".into());
@@ -926,16 +937,19 @@ mod tests {
         assert!(!parsed.dark_mode);
         assert_eq!(parsed.lang, "en");
         assert!((parsed.rotation_step - 15.0).abs() < 1e-6);
+        assert!(!parsed.catalog_sort_by_geometry);
         assert_eq!(parsed.startup_action, StartupAction::Demo);
         assert_eq!(parsed.effective_key(KeyAction::Toggle3D), "Ctrl+Shift+3");
         assert_eq!(parsed.favorite_tracks, vec!["24188".to_string(), "24611".to_string()]);
         assert_eq!(parsed.owned_count("24188"), 12);
         assert_eq!(parsed.owned_count("model:Bahnhof"), 1);
         assert_eq!(parsed.owned_count("24130"), 0);
+        assert!(AppSettings::from_json_str("{}").catalog_sort_by_geometry);
 
         let mut reset = parsed.clone();
         reset.reset_personal_defaults();
         assert!(reset.dark_mode);
+        assert!(reset.catalog_sort_by_geometry);
         assert_eq!(reset.effective_key(KeyAction::Toggle3D), "V");
         assert_eq!(reset.effective_key(KeyAction::TabTracks), "1");
         assert_eq!(reset.effective_key(KeyAction::TabRoads), "2");

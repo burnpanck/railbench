@@ -175,6 +175,7 @@ impl RailbenchApp {
         app.rotation_step = s.rotation_step;
         app.rotation_snap_locked = s.rotation_snap_locked;
         app.power_sim_enabled = s.power_sim_enabled;
+        app.catalog_sort_by_geometry = s.catalog_sort_by_geometry;
         app.bars_locked = s.bars_locked;
         app.low_gpu_mode = s.low_gpu_mode;
         app.use_discrete_gpu = s.use_discrete_gpu;
@@ -302,6 +303,7 @@ impl RailbenchApp {
             .catalogs
             .get(self.selected_catalog_idx)
             .map(|c| c.id.clone());
+        self.app_settings.catalog_sort_by_geometry = self.catalog_sort_by_geometry;
         self.app_settings.active_sidebar_tab = match self.sidebar_tab {
             SidebarTab::Tracks => "tracks",
             SidebarTab::Roads => "roads",
@@ -352,6 +354,7 @@ impl RailbenchApp {
         self.show_vehicles_without_route = self.app_settings.show_vehicles_without_route;
         self.overlap_picker_2d = self.app_settings.overlap_picker_2d;
         self.rotation_step = self.app_settings.rotation_step;
+        self.catalog_sort_by_geometry = self.app_settings.catalog_sort_by_geometry;
         self.bars_locked = self.app_settings.bars_locked;
         self.low_gpu_mode = self.app_settings.low_gpu_mode;
         self.use_discrete_gpu = self.app_settings.use_discrete_gpu;

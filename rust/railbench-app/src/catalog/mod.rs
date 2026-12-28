@@ -523,6 +523,14 @@ fn entry_matches_keywords(e: &CatalogEntry, keywords: &[&str]) -> bool {
     })
 }
 
+fn entry_name_matches_keywords(e: &CatalogEntry, keywords: &[&str]) -> bool {
+    let name_l = e.name.to_ascii_lowercase();
+    let en_l = e.name_en.as_deref().unwrap_or("").to_ascii_lowercase();
+    keywords
+        .iter()
+        .any(|kw| name_l.contains(kw) || en_l.contains(kw))
+}
+
 /// Checks whether a catalog entry is a Feeder Track (1:1 with Electron `isFeederEntry`).
 pub fn is_feeder_entry(entry: &CatalogEntry) -> bool {
     if entry.kind == "feeder" {
@@ -634,6 +642,232 @@ pub fn find_isolating_entry(catalog: &Catalog) -> Option<&CatalogEntry> {
         })
         .or_else(|| catalog.entries.iter().find(|e| e.kind == "straight"))
         .or_else(|| catalog.entries.first())
+}
+
+/// Canonical display rank for standard catalog categories (Straights -> Curves -> Turnouts -> Crossings -> Power -> Functional -> Accessories -> Custom).
+pub fn canonical_category_rank(category: &str) -> u8 {
+    match category.trim().to_ascii_lowercase().as_str() {
+        "geraden" => 0,
+        "bögen" | "boegen" | "bogen" | "kurven" => 1,
+        "weichen" => 2,
+        "kreuzungen" => 3,
+        "anschluss" => 4,
+        "funktionsgleise" => 5,
+        "zubehör" | "zubehoer" => 6,
+        _ => 7,
+    }
+}
+
+/// Compares two catalog category names using canonical railway ordering, falling back alphabetically for custom categories.
+pub fn compare_catalog_categories(a: &str, b: &str) -> std::cmp::Ordering {
+    canonical_category_rank(a)
+        .cmp(&canonical_category_rank(b))
+        .then_with(|| a.to_ascii_lowercase().cmp(&b.to_ascii_lowercase()))
+        .then_with(|| a.cmp(b))
+}
+
+/// Returns `true` for straight-category specialty pieces (flex, adjustable/variable, adapter/transition,
+/// feeder/isolator/uncoupler/control/sensor/rerailer/buffer) so they sort behind normal fixed-length straights.
+pub fn is_special_straight_entry(entry: &CatalogEntry) -> bool {
+    if entry.kind != "straight" {
+        return true;
+    }
+    if is_feeder_entry(entry)
+        || is_isolating_entry(entry)
+        || is_uncoupler_entry(entry)
+        || is_buffer_stop_entry(entry)
+    {
+        return true;
+    }
+    entry_matches_keywords(
+        entry,
+        &[
+            "vario",
+            "variable",
+            "adjust",
+            "verstell",
+            "auszieh",
+            "teleskop",
+            "übergang",
+            "uebergang",
+            "transition",
+            "adapter",
+            "joint",
+            "rerail",
+            "aufgleis",
+            "schaltgleis",
+            "sensor",
+            "kontakt",
+            "clean",
+            "reinig",
+            "schwellenband",
+            "tie strip",
+        ],
+    )
+}
+
+/// Returns `true` for curve-category specialty pieces (Mini/Super-Mini/Compact radii, curved feeders,
+/// isolators, control/contact/transition curves) so they sort behind normal standard-radius curves.
+pub fn is_special_curve_entry(entry: &CatalogEntry) -> bool {
+    curve_sort_tier(entry) > 0
+}
+
+fn finite_or_inf(v: Option<f64>) -> f64 {
+    match v {
+        Some(x) if x.is_finite() => x,
+        _ => f64::INFINITY,
+    }
+}
+
+fn straight_sort_tier(entry: &CatalogEntry) -> u8 {
+    if entry.kind == "flex" {
+        2
+    } else if is_special_straight_entry(entry) {
+        1
+    } else {
+        0
+    }
+}
+
+fn curve_sort_tier(entry: &CatalogEntry) -> u8 {
+    if entry.kind != "curve"
+        || is_feeder_entry(entry)
+        || is_isolating_entry(entry)
+        || is_uncoupler_entry(entry)
+        || is_buffer_stop_entry(entry)
+        || entry_matches_keywords(
+            entry,
+            &[
+                "schaltgleis",
+                "kontakt",
+                "contact",
+                "sensor",
+                "übergang",
+                "uebergang",
+                "transition",
+            ],
+        )
+    {
+        2
+    } else if entry_name_matches_keywords(entry, &["mini", "compact", "kompakt"]) {
+        1
+    } else {
+        0
+    }
+}
+
+fn turnout_sort_tier(entry: &CatalogEntry) -> u8 {
+    match entry.kind.as_str() {
+        "turnout-left" | "turnout-right" => {
+            if entry_matches_keywords(entry, &["y-weiche", "wye", "n-py"]) {
+                3
+            } else if entry_name_matches_keywords(entry, &["mini", "compact", "kompakt"]) {
+                2
+            } else if entry_matches_keywords(
+                entry,
+                &["handweiche", "manual", "manuell", "handbetrieb"],
+            ) {
+                1
+            } else {
+                0
+            }
+        }
+        "three-way" => 4,
+        "curved-turnout-left" | "curved-turnout-right" => 5,
+        _ => 6,
+    }
+}
+
+fn crossing_sort_tier(entry: &CatalogEntry) -> u8 {
+    match entry.kind.as_str() {
+        "crossing" => 0,
+        "double-slip" => {
+            if entry_matches_keywords(
+                entry,
+                &["double crossover", "hosenträger", "hosentraeger", "doppelgleisverbindung"],
+            ) {
+                2
+            } else {
+                1
+            }
+        }
+        _ => 3,
+    }
+}
+
+fn accessory_kind_tier(entry: &CatalogEntry) -> u8 {
+    if is_feeder_entry(entry) {
+        0
+    } else if is_isolating_entry(entry) {
+        1
+    } else if is_uncoupler_entry(entry) {
+        2
+    } else if is_buffer_stop_entry(entry) {
+        4
+    } else {
+        match entry.kind.as_str() {
+            "straight" => 3,
+            "turntable" => 5,
+            "transfer-table" => 6,
+            _ => 7,
+        }
+    }
+}
+
+/// Geometry-first ordering for catalog entries: canonical category order, then physical dimensions
+/// (with specialty/mini/adjustable/flex pieces placed behind normal tracks), tying via article number.
+pub fn compare_catalog_entries_by_geometry(a: &CatalogEntry, b: &CatalogEntry) -> std::cmp::Ordering {
+    let cat_ord = compare_catalog_categories(&a.category, &b.category);
+    if cat_ord != std::cmp::Ordering::Equal {
+        return cat_ord;
+    }
+
+    let rank = canonical_category_rank(&a.category);
+    let inner = match rank {
+        0 => straight_sort_tier(a)
+            .cmp(&straight_sort_tier(b))
+            .then_with(|| finite_or_inf(a.length).total_cmp(&finite_or_inf(b.length))),
+        1 => curve_sort_tier(a)
+            .cmp(&curve_sort_tier(b))
+            .then_with(|| finite_or_inf(a.radius).total_cmp(&finite_or_inf(b.radius)))
+            .then_with(|| {
+                finite_or_inf(a.angle.map(f64::abs))
+                    .total_cmp(&finite_or_inf(b.angle.map(f64::abs)))
+            }),
+        2 => {
+            let ta = turnout_sort_tier(a);
+            let tb = turnout_sort_tier(b);
+            ta.cmp(&tb).then_with(|| match ta {
+                5 => finite_or_inf(a.radius)
+                    .total_cmp(&finite_or_inf(b.radius))
+                    .then_with(|| {
+                        finite_or_inf(a.angle.map(f64::abs))
+                            .total_cmp(&finite_or_inf(b.angle.map(f64::abs)))
+                    })
+                    .then_with(|| {
+                        finite_or_inf(a.branch_radius).total_cmp(&finite_or_inf(b.branch_radius))
+                    }),
+                _ => finite_or_inf(a.branch_angle.map(f64::abs))
+                    .total_cmp(&finite_or_inf(b.branch_angle.map(f64::abs)))
+                    .then_with(|| {
+                        finite_or_inf(a.branch_radius).total_cmp(&finite_or_inf(b.branch_radius))
+                    })
+                    .then_with(|| finite_or_inf(a.length).total_cmp(&finite_or_inf(b.length))),
+            })
+        }
+        3 => crossing_sort_tier(a)
+            .cmp(&crossing_sort_tier(b))
+            .then_with(|| {
+                finite_or_inf(a.angle.map(f64::abs))
+                    .total_cmp(&finite_or_inf(b.angle.map(f64::abs)))
+            })
+            .then_with(|| finite_or_inf(a.length).total_cmp(&finite_or_inf(b.length))),
+        _ => accessory_kind_tier(a)
+            .cmp(&accessory_kind_tier(b))
+            .then_with(|| finite_or_inf(a.length).total_cmp(&finite_or_inf(b.length))),
+    };
+
+    inner.then_with(|| compare_catalog_entries_by_number(a, b))
 }
 
 /// Natural alphanumeric comparison for catalog article IDs (matches Electron `compareCatalogEntriesByNumber`).

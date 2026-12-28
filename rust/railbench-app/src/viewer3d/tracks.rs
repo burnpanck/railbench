@@ -339,7 +339,7 @@ pub(super) fn push_track_piece_3d(
         ColorMode::Off => base_ballast_col,
         ColorMode::Types => {
             let _ = is_buffer_piece;
-            let c = crate::blueprint_colors::get_track_blueprint_color(&piece.catalog_id).rgb_f32();
+            let c = crate::blueprint_colors::get_entry_blueprint_color(entry, &piece.catalog_id).rgb_f32();
             if piece.has_tunnel == Some(true) {
                 [c[0] * 0.70, c[1] * 0.70, c[2] * 0.70]
             } else {

@@ -538,8 +538,11 @@ pub(super) fn draw_catalog_tab(ui: &mut egui::Ui, app: &mut RailbenchApp, roads_
 
     ui.add_space(6.0);
     let has_search = !app.catalog_search.is_empty();
+    let mut sort_toggled = false;
     ui.horizontal(|ui| {
-        let sw = (ui.available_width() - if has_search { 26.0 } else { 0.0 }).max(80.0);
+        let sort_btn_w = if is_de { 54.0 } else { 46.0 };
+        let clear_w = if has_search { 26.0 } else { 0.0 };
+        let sw = (ui.available_width() - sort_btn_w - clear_w - 6.0).max(64.0);
         ui.add(
             egui::TextEdit::singleline(&mut app.catalog_search)
                 .hint_text(t.search_hint)
@@ -553,12 +556,46 @@ pub(super) fn draw_catalog_tab(ui: &mut egui::Ui, app: &mut RailbenchApp, roads_
                         .min_size(egui::vec2(20.0, 20.0))
                         .corner_radius(CornerRadius::same(5)),
                 )
-                .on_hover_text(if app.lang == Lang::De { "Suche leeren" } else { "Clear search" })
+                .on_hover_text(if is_de { "Suche leeren" } else { "Clear search" })
                 .clicked()
         {
             app.catalog_search.clear();
         }
+        let sort_lbl = if app.catalog_sort_by_geometry {
+            if is_de { "Größe" } else { "Size" }
+        } else if is_de {
+            "Art.-Nr."
+        } else {
+            "Art.#"
+        };
+        let sort_tip = if app.catalog_sort_by_geometry {
+            if is_de {
+                "Sortierung: Geometrie (Größe/Radius, Sondergleise hinten) — Klicken für Artikelnummer"
+            } else {
+                "Sort: Geometry (size/radius, specials last) — click for article number"
+            }
+        } else if is_de {
+            "Sortierung: Artikelnummer — Klicken für Geometrie (Größe/Radius)"
+        } else {
+            "Sort: Article number — click for geometry (size/radius)"
+        };
+        if ui
+            .add(
+                egui::Button::new(RichText::new(sort_lbl).size(10.5).color(p.text_sub))
+                    .fill(p.bg_input)
+                    .min_size(egui::vec2(sort_btn_w, 20.0))
+                    .corner_radius(CornerRadius::same(5)),
+            )
+            .on_hover_text(sort_tip)
+            .clicked()
+        {
+            sort_toggled = true;
+        }
     });
+    if sort_toggled {
+        app.catalog_sort_by_geometry = !app.catalog_sort_by_geometry;
+        app.save_current_settings();
+    }
     let cat_idx = cur_sel_idx;
     if cat_idx != prev_cat_idx {
         if !roads_only && app.layout.pieces.is_empty() {
@@ -643,9 +680,10 @@ pub(super) fn draw_catalog_tab(ui: &mut egui::Ui, app: &mut RailbenchApp, roads_
     let mut toggled_feeder_id: Option<String> = None;
     let mut toggled_iso_id: Option<String> = None;
 
+    let sort_by_geometry = app.catalog_sort_by_geometry;
     let active_cat_id = app.catalogs[cat_idx].id.clone();
     // Build display list: when in "fav" filter, show favorites across ALL matching catalogs (Tracks or Roads),
-    // otherwise sort entries within categories naturally by article number.
+    // otherwise group by canonical category order and sort either by physical geometry or article number.
     let mut items: Vec<(String, String, &railbench_core::types::CatalogEntry)> = Vec::new();
     if cat_filter == "fav" {
         for c in &app.catalogs {
@@ -658,13 +696,24 @@ pub(super) fn draw_catalog_tab(ui: &mut egui::Ui, app: &mut RailbenchApp, roads_
                 }
             }
         }
-        items.sort_by(|a, b| crate::catalog::compare_catalog_entries_by_number(a.2, b.2));
+        items.sort_by(|a, b| {
+            a.1.cmp(&b.1).then_with(|| {
+                if sort_by_geometry {
+                    crate::catalog::compare_catalog_entries_by_geometry(a.2, b.2)
+                } else {
+                    crate::catalog::compare_catalog_entries_by_number(a.2, b.2)
+                }
+            })
+        });
     } else {
         let mut cat_entries: Vec<&railbench_core::types::CatalogEntry> = app.catalogs[cat_idx].entries.iter().collect();
         cat_entries.sort_by(|a, b| {
-            a.category
-                .cmp(&b.category)
-                .then_with(|| crate::catalog::compare_catalog_entries_by_number(a, b))
+            if sort_by_geometry {
+                crate::catalog::compare_catalog_entries_by_geometry(a, b)
+            } else {
+                crate::catalog::compare_catalog_categories(&a.category, &b.category)
+                    .then_with(|| crate::catalog::compare_catalog_entries_by_number(a, b))
+            }
         });
         for e in cat_entries {
             items.push((
@@ -756,7 +805,7 @@ pub(super) fn draw_catalog_tab(ui: &mut egui::Ui, app: &mut RailbenchApp, roads_
             } else {
                 entry.kind.as_str()
             };
-            let bp = crate::blueprint_colors::get_track_blueprint_color(&entry.id);
+            let bp = crate::blueprint_colors::get_entry_blueprint_color(Some(entry), &entry.id);
             let is_road_entry = entry.is_road == Some(true);
             let accent = if is_road_entry {
                 Color32::from_rgb(100, 116, 139)

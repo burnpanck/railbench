@@ -96,7 +96,7 @@ pub(super) fn draw_piece_label_and_badges(
         let galley = painter.layout_no_wrap(label_text, FontId::proportional(font_sz), txt_col);
         let pill_h = (galley.size().y + pad_y * 2.0).clamp(min_h, max_h);
         let pill_rect = Rect::from_center_size(mid, EguiVec2::new(galley.size().x + pad_x * 2.0, pill_h));
-        let bp = crate::blueprint_colors::get_track_blueprint_color(&piece.catalog_id);
+        let bp = crate::blueprint_colors::get_entry_blueprint_color(entry, &piece.catalog_id);
         let mut border_col = if is_road {
             Color32::from_rgb(148, 163, 184)
         } else {

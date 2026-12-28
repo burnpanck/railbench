@@ -17,7 +17,8 @@
       "description": "Standard-Gerade, Länge 280 mm (Grundmaß)",
       "descriptionEn": "Standard straight, Length 280 mm (base module)",
       "length": 280,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#3f4f63"
     },
     {
       "id": "1801",
@@ -28,7 +29,8 @@
       "description": "Halbes Standardgleis, Länge 140 mm",
       "descriptionEn": "Half standard straight, Length 140 mm",
       "length": 140,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#52647b"
     },
     {
       "id": "1806",
@@ -39,7 +41,8 @@
       "description": "Ausgleichsgerade S158.5, Länge 158,5 mm",
       "descriptionEn": "Compensation straight S158.5, Length 158.5 mm",
       "length": 158.5,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#2e5c8a"
     },
     {
       "id": "1805",
@@ -50,7 +53,8 @@
       "description": "Ausgleichsgerade S99, Länge 99 mm (45°-Diagonalausgleich)",
       "descriptionEn": "Compensation straight S99, Length 99 mm (45-deg diagonal compensation)",
       "length": 99,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#396b9c"
     },
     {
       "id": "1803",
@@ -61,7 +65,8 @@
       "description": "Ausgleichsgerade S72.5, Länge 72,5 mm (15°-Weichenausgleich)",
       "descriptionEn": "Compensation straight S72.5, Length 72.5 mm (15-deg turnout compensation)",
       "length": 72.5,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#467aad"
     },
     {
       "id": "1804",
@@ -72,7 +77,8 @@
       "description": "Viertel-Standardgleis S70, Länge 70 mm",
       "descriptionEn": "Quarter standard straight S70, Length 70 mm",
       "length": 70,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#64778f"
     },
     {
       "id": "1525",
@@ -83,7 +89,8 @@
       "description": "Ausziehbares Ausgleichsgleis V70, variabel 70 mm bis 90 mm",
       "descriptionEn": "Extendable telescopic adjustment track V70, variable 70 mm to 90 mm",
       "length": 70,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#b45309"
     },
     {
       "id": "1529",
@@ -94,7 +101,8 @@
       "description": "Kurzes Übergangs- und Ausgleichsgleis S35-J, Länge 35 mm",
       "descriptionEn": "Short adapter and compensation track S35-J, Length 35 mm",
       "length": 35,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#925b2d"
     },
     {
       "id": "1099-33",
@@ -105,7 +113,8 @@
       "description": "Kurzes Ausgleichsgleis S33, Länge 33 mm (aus Set 1099)",
       "descriptionEn": "Short compensation straight S33, Length 33 mm (from set 1099)",
       "length": 33,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#5489bd"
     },
     {
       "id": "1099-18.5",
@@ -116,7 +125,8 @@
       "description": "Kurzes Ausgleichsgleis S18.5, Länge 18,5 mm (halber Gleisabstand, aus Set 1099)",
       "descriptionEn": "Short compensation straight S18.5, Length 18.5 mm (half track spacing, from set 1099)",
       "length": 18.5,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#6397cb"
     },
     {
       "id": "1111-30",
@@ -128,7 +138,8 @@
       "descriptionEn": "Super-Mini Rail radius C103 = 103 mm, Curve 30° (for short wheelbase stock, from set 1111)",
       "radius": 103,
       "angle": 30,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#dd3636"
     },
     {
       "id": "1111-60",
@@ -140,7 +151,8 @@
       "descriptionEn": "Super-Mini Rail radius C103 = 103 mm, Curve 60° (6 pieces = full circle, from set 1111)",
       "radius": 103,
       "angle": 60,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#cf2323"
     },
     {
       "id": "1112-30",
@@ -152,7 +164,8 @@
       "descriptionEn": "Mini Rail radius C140 = 140 mm, Curve 30° (counter-curve for Mini turnout N-PR/PL140-30, from set 1112)",
       "radius": 140,
       "angle": 30,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#f45d10"
     },
     {
       "id": "1112-60",
@@ -164,7 +177,8 @@
       "descriptionEn": "Mini Rail radius C140 = 140 mm, Curve 60° (37 mm parallel to C103/C177, from set 1112)",
       "radius": 140,
       "angle": 60,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#d9500a"
     },
     {
       "id": "1113-30",
@@ -176,7 +190,8 @@
       "descriptionEn": "Mini Rail radius C177 = 177 mm, Curve 30° (37 mm parallel outer curve to C140, from set 1113)",
       "radius": 177,
       "angle": 30,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#e47d07"
     },
     {
       "id": "1113-60",
@@ -188,7 +203,8 @@
       "descriptionEn": "Mini Rail radius C177 = 177 mm, Curve 60° (37 mm parallel outer curve to C140, from set 1113)",
       "radius": 177,
       "angle": 60,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#c46b06"
     },
     {
       "id": "1863",
@@ -200,7 +216,8 @@
       "descriptionEn": "Compact radius C243 = 243 mm, Curve 15° (PC ties, 37 mm inside C280)",
       "radius": 243,
       "angle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#09abd2"
     },
     {
       "id": "1855",
@@ -212,7 +229,8 @@
       "descriptionEn": "Compact radius C243 = 243 mm, Curve 45° (37 mm inside C280)",
       "radius": 243,
       "angle": 45,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#0891b2"
     },
     {
       "id": "1854",
@@ -224,7 +242,8 @@
       "descriptionEn": "Standard radius C280 = 280 mm, Curve 15° (counter-curve for N-PY280-15 / N-PR/PL280-30)",
       "radius": 280,
       "angle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#06b67f"
     },
     {
       "id": "1851",
@@ -236,7 +255,8 @@
       "descriptionEn": "Standard inner curve C280 = 280 mm, Curve 45°",
       "radius": 280,
       "angle": 45,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#059669"
     },
     {
       "id": "1197",
@@ -248,7 +268,8 @@
       "descriptionEn": "Standard outer curve C317 = 317 mm, Curve 15° (PC ties, 37 mm outside C280)",
       "radius": 317,
       "angle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#4379ee"
     },
     {
       "id": "1852",
@@ -260,7 +281,8 @@
       "descriptionEn": "Standard outer curve C317 = 317 mm, Curve 45° (37 mm outside C280)",
       "radius": 317,
       "angle": 45,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#2563eb"
     },
     {
       "id": "1864",
@@ -272,7 +294,8 @@
       "descriptionEn": "Radius C354 = 354 mm, Curve 15° (PC ties, 37 mm outside C317)",
       "radius": 354,
       "angle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#6bae0d"
     },
     {
       "id": "1856",
@@ -284,7 +307,8 @@
       "descriptionEn": "Radius C354 = 354 mm, Curve 45° (37 mm outside C317)",
       "radius": 354,
       "angle": 45,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#588f0b"
     },
     {
       "id": "1865",
@@ -296,7 +320,8 @@
       "descriptionEn": "Wide radius C391 = 391 mm, Curve 15° (PC ties, 37 mm outside C354)",
       "radius": 391,
       "angle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#6b63e9"
     },
     {
       "id": "1858",
@@ -308,7 +333,8 @@
       "descriptionEn": "Wide radius C391 = 391 mm, Curve 45° (37 mm outside C354)",
       "radius": 391,
       "angle": 45,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#4f46e5"
     },
     {
       "id": "1199",
@@ -320,7 +346,8 @@
       "descriptionEn": "Broad curve C541 = 541 mm, Curve 7.5° (PC ties)",
       "radius": 541,
       "angle": 7.5,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#10b2a4"
     },
     {
       "id": "1853",
@@ -332,7 +359,8 @@
       "descriptionEn": "Counter-curve for N-PR/PL541-15 turnout, Radius C541 = 541 mm, Curve 15°",
       "radius": 541,
       "angle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#0d9488"
     },
     {
       "id": "1870",
@@ -344,7 +372,8 @@
       "descriptionEn": "Broad mainline radius C605 = 605 mm, Curve 10°",
       "radius": 605,
       "angle": 10,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#1d74b8"
     },
     {
       "id": "1271",
@@ -357,7 +386,8 @@
       "length": 140,
       "branchRadius": 541,
       "branchAngle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#7c3aed"
     },
     {
       "id": "1272",
@@ -370,7 +400,8 @@
       "length": 140,
       "branchRadius": 541,
       "branchAngle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#7c3aed"
     },
     {
       "id": "1225",
@@ -383,7 +414,8 @@
       "length": 140,
       "branchRadius": 541,
       "branchAngle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#6b46c1"
     },
     {
       "id": "1226",
@@ -396,7 +428,8 @@
       "length": 140,
       "branchRadius": 541,
       "branchAngle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#6b46c1"
     },
     {
       "id": "1273",
@@ -409,7 +442,8 @@
       "length": 140,
       "branchRadius": 280,
       "branchAngle": 30,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#9333ea"
     },
     {
       "id": "1274",
@@ -422,7 +456,8 @@
       "length": 140,
       "branchRadius": 280,
       "branchAngle": 30,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#9333ea"
     },
     {
       "id": "1231",
@@ -435,7 +470,8 @@
       "length": 70,
       "branchRadius": 140,
       "branchAngle": 30,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#e11d48"
     },
     {
       "id": "1232",
@@ -448,7 +484,8 @@
       "length": 70,
       "branchRadius": 140,
       "branchAngle": 30,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#e11d48"
     },
     {
       "id": "1240",
@@ -479,7 +516,8 @@
           "y": 9.54,
           "angle": 15
         }
-      ]
+      ],
+      "color": "#a21caf"
     },
     {
       "id": "1261",
@@ -492,7 +530,8 @@
       "length": 140,
       "branchRadius": 541,
       "branchAngle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#c026d3"
     },
     {
       "id": "1262",
@@ -505,7 +544,8 @@
       "length": 140,
       "branchRadius": 541,
       "branchAngle": 15,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#c026d3"
     },
     {
       "id": "1278",
@@ -519,7 +559,8 @@
       "angle": 45,
       "branchRadius": 280,
       "branchAngle": 45,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#5b21b6"
     },
     {
       "id": "1279",
@@ -533,7 +574,8 @@
       "angle": 45,
       "branchRadius": 280,
       "branchAngle": 45,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#5b21b6"
     },
     {
       "id": "1245",
@@ -569,7 +611,8 @@
           "y": 18.76,
           "angle": 15
         }
-      ]
+      ],
+      "color": "#a82479"
     },
     {
       "id": "1246",
@@ -605,7 +648,8 @@
           "y": -18.76,
           "angle": 345
         }
-      ]
+      ],
+      "color": "#a82479"
     },
     {
       "id": "1247",
@@ -641,7 +685,8 @@
           "y": 37,
           "angle": 0
         }
-      ]
+      ],
+      "color": "#86198f"
     },
     {
       "id": "1321",
@@ -653,7 +698,8 @@
       "descriptionEn": "Crossing X72.5-30, Length 72.5 mm, crossing angle 30°",
       "length": 72.5,
       "angle": 30,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#be185d"
     },
     {
       "id": "1322",
@@ -687,7 +733,8 @@
           "y": 18.76,
           "angle": 15
         }
-      ]
+      ],
+      "color": "#db2777"
     },
     {
       "id": "1323",
@@ -721,7 +768,8 @@
           "y": -18.76,
           "angle": 345
         }
-      ]
+      ],
+      "color": "#db2777"
     },
     {
       "id": "1324",
@@ -733,7 +781,8 @@
       "descriptionEn": "Right-angle crossing X37-90, Length 37 mm, crossing angle 90°",
       "length": 37,
       "angle": 90,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#9d174d"
     },
     {
       "id": "5534",
@@ -744,7 +793,8 @@
       "description": "Gerade S70 (70 mm) mit eingesetztem D.C. Feeder N (5534) zur Stromeinspeisung",
       "descriptionEn": "Straight S70 (70 mm) equipped with clip-in D.C. Feeder N (5534) for track power",
       "length": 70,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#16a34a"
     },
     {
       "id": "1521",
@@ -755,7 +805,8 @@
       "description": "Magnet-Entkupplungsgleis M70, Länge 70 mm",
       "descriptionEn": "Magnetic uncoupler ramp track M70, Length 70 mm",
       "length": 70,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#a16207"
     },
     {
       "id": "1671",
@@ -766,7 +817,8 @@
       "description": "Beidseitig isoliertes Trenngleis G70-W, Länge 70 mm (für Blockabschnitte / Kehrschleifen)",
       "descriptionEn": "Dual-rail isolating gap track G70-W, Length 70 mm (for isolated blocks / reverse loops)",
       "length": 70,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#b91c1c"
     },
     {
       "id": "5559",
@@ -777,7 +829,8 @@
       "description": "Gerade S70 (70 mm) mit integriertem TCS-Zugsensor",
       "descriptionEn": "Straight S70 (70 mm) with integrated TCS train detector sensor",
       "length": 70,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#0e7490"
     },
     {
       "id": "1523",
@@ -788,7 +841,8 @@
       "description": "Gerade 140 mm mit Aufgleishilfe und Bahnübergang",
       "descriptionEn": "Straight 140 mm with rerailer section and grade crossing",
       "length": 140,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#57534e"
     },
     {
       "id": "6414",
@@ -799,7 +853,8 @@
       "description": "Gerade 140 mm mit integrierter Radreinigungsvorrichtung",
       "descriptionEn": "Straight 140 mm with integrated wheel cleaning pads",
       "length": 140,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#0369a1"
     },
     {
       "id": "1421",
@@ -810,7 +865,8 @@
       "description": "Endgleis E (112 mm) mit Stahl-Prellbock",
       "descriptionEn": "End track E (112 mm) with steel-frame buffer stop",
       "length": 112,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#52525b"
     },
     {
       "id": "1422",
@@ -821,7 +877,8 @@
       "description": "Endgleis E (112 mm) mit rot beleuchtetem LED-Prellbock",
       "descriptionEn": "End track E (112 mm) with red illuminated LED buffer stop",
       "length": 112,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#be123c"
     },
     {
       "id": "1423",
@@ -832,7 +889,8 @@
       "description": "Endgleis E Typ 2 (112 mm) mit beleuchtetem LED-Prellbock und Dämpfer",
       "descriptionEn": "End track E Type 2 (112 mm) with illuminated LED buffer stop and buffer damper",
       "length": 112,
-      "gauge": 9
+      "gauge": 9,
+      "color": "#be123c"
     },
     {
       "id": "1633",
@@ -967,7 +1025,8 @@
           "y": -27.43,
           "angle": 345
         }
-      ]
+      ],
+      "color": "#334155"
     }
   ]
 }

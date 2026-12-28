@@ -557,6 +557,8 @@ pub struct CatalogEntry {
     pub road_width: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub local_connectors: Option<Vec<LocalConnector>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

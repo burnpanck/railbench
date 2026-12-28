@@ -184,6 +184,7 @@ fn track_snapping_requires_same_level_and_marks_level_mismatch_yellow() {
         is_road: None,
         road_width: None,
         local_connectors: None,
+        color: None,
     };
     cats.push(railbench_core::types::Catalog {
         id: "test-c2d-cat".to_string(),
@@ -648,6 +649,7 @@ fn generic_z_transfer_table_and_turntable_bounds_cache_and_snapping() {
         is_road: None,
         road_width: None,
         local_connectors: Some(lcs_8994.clone()),
+        color: None,
     };
 
     let b_8994 = crate::turntables_3d::transfer_table_local_bounds(Some(&entry_8994));
@@ -701,6 +703,7 @@ fn generic_z_transfer_table_and_turntable_bounds_cache_and_snapping() {
         is_road: None,
         road_width: None,
         local_connectors: None,
+        color: None,
     };
     let mut entry_8998_diam_only = entry_8998.clone();
     entry_8998_diam_only.radius = None;

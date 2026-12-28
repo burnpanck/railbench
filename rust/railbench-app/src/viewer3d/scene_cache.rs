@@ -53,7 +53,7 @@ pub(super) fn compute_track_instance_tint(
             if entry.is_road == Some(true) {
                 return [base_ballast_col[0], base_ballast_col[1], base_ballast_col[2], 0.0];
             }
-            let c = crate::blueprint_colors::get_track_blueprint_color(&entry.id).rgb_f32();
+            let c = crate::blueprint_colors::get_entry_blueprint_color(Some(entry), &entry.id).rgb_f32();
             [c[0], c[1], c[2], 1.0]
         }
         ColorMode::Layers => {

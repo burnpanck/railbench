@@ -206,7 +206,8 @@ pub(super) fn draw_bom_tab(ui: &mut egui::Ui, app: &mut RailbenchApp) {
                 ui.add_space(3.0);
                 for it in visible_tracks {
                     let mut owned = app.app_settings.owned_count(&it.catalog_id);
-                    if draw_bom_piece_row(ui, p, it, BomBadgeKind::Track, is_de, &mut owned) {
+                    let entry = crate::catalog::find_entry(&app.catalogs, &it.catalog_id);
+                    if draw_bom_piece_row(ui, p, it, BomBadgeKind::Track, entry, is_de, &mut owned) {
                         updated_entry = Some((it.catalog_id.clone(), owned));
                     }
                     ui.add_space(3.0);
@@ -239,7 +240,7 @@ pub(super) fn draw_bom_tab(ui: &mut egui::Ui, app: &mut RailbenchApp) {
                 ui.add_space(3.0);
                 for it in visible_roads {
                     let mut owned = app.app_settings.owned_count(&it.catalog_id);
-                    if draw_bom_piece_row(ui, p, it, BomBadgeKind::Road, is_de, &mut owned) {
+                    if draw_bom_piece_row(ui, p, it, BomBadgeKind::Road, None, is_de, &mut owned) {
                         updated_entry = Some((it.catalog_id.clone(), owned));
                     }
                     ui.add_space(3.0);
@@ -277,6 +278,7 @@ pub(super) fn draw_bom_tab(ui: &mut egui::Ui, app: &mut RailbenchApp) {
                         ui,
                         p,
                         BomBadgeKind::Model,
+                        None,
                         "3D",
                         &bm.name,
                         bm.count,
@@ -440,11 +442,13 @@ fn bom_row_column_rects(row_rect: egui::Rect) -> (egui::Rect, egui::Rect, egui::
     (badge_rect, name_rect, count_rect)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn draw_bom_piece_row(
     ui: &mut egui::Ui,
     p: crate::theme::RailbenchPalette,
     it: &crate::export::PieceSummaryItem,
     kind: BomBadgeKind,
+    entry: Option<&railbench_core::types::CatalogEntry>,
     is_de: bool,
     owned: &mut usize,
 ) -> bool {
@@ -453,7 +457,7 @@ fn draw_bom_piece_row(
     } else {
         ""
     };
-    draw_bom_item_row(ui, p, kind, &it.catalog_id, display_name, it.count, is_de, owned)
+    draw_bom_item_row(ui, p, kind, entry, &it.catalog_id, display_name, it.count, is_de, owned)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -461,6 +465,7 @@ fn draw_bom_item_row(
     ui: &mut egui::Ui,
     p: crate::theme::RailbenchPalette,
     kind: BomBadgeKind,
+    entry: Option<&railbench_core::types::CatalogEntry>,
     badge_text: &str,
     name: &str,
     count: usize,
@@ -493,7 +498,7 @@ fn draw_bom_item_row(
                     Color32::from_rgb(129, 140, 248),
                 ),
                 BomBadgeKind::Track => {
-                    let bp = crate::blueprint_colors::get_track_blueprint_color(badge_text);
+                    let bp = crate::blueprint_colors::get_entry_blueprint_color(entry, badge_text);
                     (bp.badge_bg_color32(), bp.border_color32())
                 }
             };

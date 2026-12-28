@@ -155,6 +155,7 @@ fn normalize_entry_json(val: &mut serde_json::Value) {
         ("spurweite", "gauge"),
         ("bettung", "hasRoadbed"),
         ("strasse", "isRoad"),
+        ("farbe", "color"),
     ] {
         if !obj.contains_key(canon) {
             if let Some(v) = obj.remove(alias) {
